@@ -3394,6 +3394,13 @@ the note (for example, margin mean and sd, share mean and sd) and derive
 every leg from it. Before recording, check that complementary legs sum to
 about 1 and nested legs are ordered. A new leg that implies a different
 distribution supersedes the older open siblings in the same cycle.
+Scope (DEEP-2026-11-28): this includes the mutually exclusive buckets of one
+data release (CPI/PCE/jobs MoM or YoY ladders). Before recording a bucket
+row, list the open rows on the other buckets of that release. If the open
+rows sum above 1.05, supersede the stale ones in the same cycle. Evidence:
+Core PCE Oct YoY 3.2 `a7b8f19d2433` (.63, Nov 15) was recorded while the
+Nov 11 3.3 row `e9ea98d9944f` (.55) was still open, so the two summed to
+1.18. 3.3 printed (RETRO-20261128-2115).
 
 **Brazil R1 grading data (RETRO-20261005-1017; certified count 99.97%:
 Flávio 47.05, Lula 45.14 valid).** Use these numbers for the Oct 25
