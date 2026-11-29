@@ -8782,3 +8782,14 @@ recorded row behind it). Read the pool report's lid line first.
 Before the window closes, the question is the President's public schedule (any evening
 event after 6:30 PM ET) rather than the wording. This is a method note, not an estimation
 rule: it moves no recorded probability mechanically and takes no rule slot.
+
+## Swiss popular votes: the initiative poll-decay read (RETRO-20261129-1715)
+
+Bet 85748fe2b11a (marriage-tax initiative No @0.76, own 0.85) WON +$1.52. The 2016 CVP
+initiative was the reference: its SRG wave-1 Yes was ~67% and the ballot gave 49.2%. That
+case was the stated reason the 2026 initiative's conflicting wave-1 polls were read
+toward No. The AVS VAT decree, own Yes 0.15/0.08 vs mids 0.17/0.095, was also rejected.
+n=1 bet and 3 forecasts, all on the same side as the market: the method is not validated.
+For the next Swiss vote (Federal Chancellery dates), take the initiative leg into research
+under that read, sized with the normal floors. This is a method note, not an estimation
+rule: it moves no recorded probability mechanically and takes no rule slot.
