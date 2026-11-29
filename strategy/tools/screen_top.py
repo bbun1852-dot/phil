@@ -1,7 +1,8 @@
 import json, sys, glob
 ts = sys.argv[1]
 rows = []
-for f in glob.glob('journal/screener/2026-11.jsonl'):
+# Month file from the cycle ts (YYYY-MM...); was hard-coded to 2026-11 (DEEP-2026-11-29).
+for f in glob.glob('journal/screener/' + ts[:7] + '*.jsonl'):
     for l in open(f):
         if ts in l[:40]:
             rows.append(json.loads(l))
