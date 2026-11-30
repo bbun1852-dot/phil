@@ -6492,6 +6492,15 @@ change.
   centre the path on a decaying pace fitted to the last 1-2 daily changes.
   State the rack gap in the note. This is how the raw estimate is built,
   not a shading rule.
+  *Sharpened DEEP-2026-11-30:* the evidence is one event (Nov 28-30
+  legs, correlated) plus the Sep $4.50 plateau. Neither row recorded a
+  rack gap, so the ~15c trigger and the +1.05 offset are unvalidated
+  guesses, not fitted values. Every AAA row note must write three
+  numbers: the rack gap, the trailing-7d-mean centre and the decaying-pace
+  centre. A later retro can then check whether the trigger chose the
+  better centre. Judge the method on the `commodities` and
+  `commodities-touch` forecast slices in `core/score.py`, not by a hand
+  tally. The family stays forecast-only.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
