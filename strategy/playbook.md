@@ -6483,6 +6483,15 @@ change.
   and that P is at least 0.25 unless a sourced driver (a scheduled
   event or a futures curve) says otherwise. The family stays
   forecast-only.
+- **AAA pace near rack equilibrium decays; do not use the trailing mean
+  (Nov 2026, RETRO-20261130-1715).** On Nov 28 the $3.50-Low row used the
+  7-day mean decline (-2.7c/d) and got .35, recorded .25. The book was at
+  .06. Actual drops were -1.31c and then about -1c, so the low was never
+  touched. The Nov 30 bin row (.75 vs .9455, won) made the same mistake.
+  When retail is within ~15c of the rack-implied level (RBOB + ~1.05),
+  centre the path on a decaying pace fitted to the last 1-2 daily changes.
+  State the rack gap in the note. This is how the raw estimate is built,
+  not a shading rule.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
