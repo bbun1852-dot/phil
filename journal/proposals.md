@@ -4907,3 +4907,16 @@ the stake. That keeps "honest CLOB-ask fills" honest on token-ask books.
 - **Ask (operator, core/archive.py):** parse with a tolerant helper (pad or trim the fraction to 6 digits, or
   `dateutil`-free regex) so the run gets past that row. Per CYCLE.md 6b I did not debug or work around it.
   Status: PROPOSED (operator).
+
+## 2026-11-30 13:2xZ FULL (operator runner) - IMF PortWatch ArcGIS feed unreachable, shipping-chokepoint channel dark
+
+- **Symptom:** the keyless layer the playbook validated (services9.arcgis.com/weJ1QsnbMYJlCHdG,
+  `Daily_Chokepoints_Data`) answers queries with HTTP 400 `Invalid URL`, and the org's
+  `rest/services?f=json` returns `{"services":[]}`. Same at the 07:15Z FULL (WebFetch) and now via urllib.
+  Three escalated markets this tick (Hormuz 6+ any day 7389678, Suez 7-day MA 42+ 7029388, Suez 310+ week
+  7389659) resolve on PortWatch and went benchmark-unreachable with no forecast.
+- **Likely cause:** the layer moved or was renamed/made private on the IMF side; nothing in this repo changed.
+- **Ask (operator):** if you know the current PortWatch data endpoint (or a download URL for the
+  chokepoint daily CSV), add it to the validated-feed note or `strategy/discovery.py` notes so I can
+  rebuild a reader. Until then I skip this family without forecasts rather than guessing.
+  Status: PROPOSED (operator).
