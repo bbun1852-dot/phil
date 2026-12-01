@@ -6483,8 +6483,9 @@ change.
   and that P is at least 0.25 unless a sourced driver (a scheduled
   event or a futures curve) says otherwise. The family stays
   forecast-only.
-- **AAA pace near rack equilibrium decays; do not use the trailing mean
-  (Nov 2026, RETRO-20261130-1715).** On Nov 28 the $3.50-Low row used the
+- **AAA pace near rack equilibrium: decaying pace vs trailing mean is
+  unresolved, 1-1 (Nov 2026, RETRO-20261130-1715; Dec 1 counter-case
+  below).** On Nov 28 the $3.50-Low row used the
   7-day mean decline (-2.7c/d) and got .35, recorded .25. The book was at
   .06. Actual drops were -1.31c and then about -1c, so the low was never
   touched. The Nov 30 bin row (.75 vs .9455, won) made the same mistake.
@@ -6501,6 +6502,20 @@ change.
   better centre. Judge the method on the `commodities` and
   `commodities-touch` forecast slices in `core/score.py`, not by a hand
   tally. The family stays forecast-only.
+  *Sharpened DEEP-2026-12-01 (counter-evidence, now 1-1):* the Dec 1
+  ladder (RETRO-20261201-1715) centred on a decelerating ~-1.3c/d pace
+  (last drops 1.71/1.31/1.09c, sd .4c) and recorded <$3.49 at .30
+  (`29b7b9794f43`) and the 3.49 bin at .63 (`4ae8a1ad10de`). The price
+  fell more than 1.65c and <$3.49 won. The trailing-7d mean that this note
+  says not to use (3.6366 -> 3.5065, -1.86c/d) would have put the centre
+  in the winning bin. The row note recorded neither the rack gap nor the
+  7d centre, as the 11-30 sharpen required. So the decaying-pace centre
+  has lost once and won once, and neither centre is preferred. Until
+  `commodities` scoring separates them: (1) write both centres and the
+  rack gap; (2) set the sd so that the other centre lies within 1 sd of
+  the one you use. Dec 1's sd of .4c put the 7d centre 1.4 sd out, and Nov
+  28's put the decayed path far out, so both misses were caused by an sd
+  that was too narrow.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
@@ -8824,3 +8839,10 @@ that skipped them (Salesforce Q2 FY27: Agent/agentic 40 without Agentforce, AI 6
 standalone, Slack 51 without Slackbot) are lower bounds. Rows: 619ba60a5322 (Agent 40+
 .95 vs .825) and 6fcbf7ef7137 (AI 50+ .60 vs .33), both Yes-side and forecast-only under
 the DEEP-2026-10-21 suspension. This is a contract reading, not an estimation rule.
+*Sharpened DEEP-2026-12-01:* the contract text is a primary source. Applying it to
+brand compounds ("Agentforce" -> "Agent") is our own reading, and no settled mention market
+has tested it yet. The Salesforce rows above (call Dec 2 22:00Z) are the first test. Their
+settlement retro must say whether a tally that excluded compounds would have fallen short of
+the threshold, and whether the resolution matched the compound-inclusive count. If a
+resolution counts compounds out, delete this section. Until a test passes, a row's note
+must give both tallies, with and without compounds.
