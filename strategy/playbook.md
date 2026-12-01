@@ -8811,3 +8811,16 @@ n=1 bet and 3 forecasts, all on the same side as the market: the method is not v
 For the next Swiss vote (Federal Chancellery dates), take the initiative leg into research
 under that read, sized with the normal floors. This is a method note, not an estimation
 rule: it moves no recorded probability mechanically and takes no rule slot.
+
+## Mentions contract: brand compounds count (cycle 2026-12-01 21Z)
+
+The Event Mentions Contract PDF (linked in every mention market's description) says closed
+compounds qualify "provided {word} remains a distinct component" (fire -> firefighter,
+wildfire; wind -> windmill), and organization names count. So "Agentforce" counts as
+"Agent", "Slackbot" as "Slack", and "OpenAI"/"AIforce" as "AI". Expanded acronyms do not
+count ("artificial intelligence" is not "AI"), and neither do derivations ("European" is not
+"Europe"). Count tallies for N+ thresholds must include these compounds. Transcript tallies
+that skipped them (Salesforce Q2 FY27: Agent/agentic 40 without Agentforce, AI 62
+standalone, Slack 51 without Slackbot) are lower bounds. Rows: 619ba60a5322 (Agent 40+
+.95 vs .825) and 6fcbf7ef7137 (AI 50+ .60 vs .33), both Yes-side and forecast-only under
+the DEEP-2026-10-21 suspension. This is a contract reading, not an estimation rule.
