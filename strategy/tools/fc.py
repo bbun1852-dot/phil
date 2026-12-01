@@ -18,6 +18,11 @@ PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
 
 
 def main(ids):
+    # `--settled-since <ISO prefix>` lists rows settled at or after that time
+    # (cycle 2026-12-01 17Z: retro input for a 22-forecast settlement batch).
+    since = None
+    if len(ids) == 2 and ids[0] == "--settled-since":
+        since = ids[1]
     want = set(ids)
     with open(PATH) as f:
         for line in f:
@@ -25,7 +30,13 @@ def main(ids):
                 r = json.loads(line)
             except ValueError:
                 continue
-            if str(r.get("market_id")) not in want:
+            if since is not None:
+                if (r.get("settled_ts") or "") < since:
+                    continue
+                print(r.get("status"), "pbook" if r.get("best_ask_at_record", 0) and
+                      (r.get("best_ask_at_record") - (r.get("best_bid_at_record") or 0)) > 0.5
+                      else "", "raw", r.get("raw_prob"), "rule", r.get("rule"))
+            elif str(r.get("market_id")) not in want:
                 continue
             print(r.get("id"), r.get("ts", "")[:16], r.get("market_id"),
                   r.get("outcome"), "est", r.get("est_prob"),
