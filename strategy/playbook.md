@@ -6484,8 +6484,8 @@ change.
   event or a futures curve) says otherwise. The family stays
   forecast-only.
 - **AAA pace near rack equilibrium: decaying pace vs trailing mean is
-  unresolved, 1-1 (Nov 2026, RETRO-20261130-1715; Dec 1 counter-case
-  below).** On Nov 28 the $3.50-Low row used the
+  unresolved, 1-2 each (Nov 2026, RETRO-20261130-1715; Dec 1 and Dec 2
+  counter-cases below).** On Nov 28 the $3.50-Low row used the
   7-day mean decline (-2.7c/d) and got .35, recorded .25. The book was at
   .06. Actual drops were -1.31c and then about -1c, so the low was never
   touched. The Nov 30 bin row (.75 vs .9455, won) made the same mistake.
@@ -6516,6 +6516,28 @@ change.
   the one you use. Dec 1's sd of .4c put the 7d centre 1.4 sd out, and Nov
   28's put the decayed path far out, so both misses were caused by an sd
   that was too narrow.
+  *Sharpened DEEP-2026-12-02 (third case: both centres lost, the book
+  won):* Dec 2 resolved in the 3.49-3.4999 bin, a rise of 0.1-1.1c from
+  Dec 1's 3.4889 after seven straight drops (RETRO-20261202-1715). Both
+  drift centres (decay ~-1.3c/d and 7d ~-1.8c/d) priced a further drop.
+  The 21:19Z rows (centre -1.5c, sd 1.0c) put .06 on the winning bin
+  (`ddf93cda53d0`) and .35 on <3.47 (`6827cbe6f025`, lost). The 23:17Z
+  supersede (`eebe39f5f3eb`) moved to .40 after the 3.49 book tightened to
+  .803/.87, and the book (.834) was right. None of these rows recorded the
+  rack gap or both centres, which was the third miss of that requirement.
+  Added requirements: (3) also record the book-implied centre. (4) Give a
+  reversal (an up day) an explicit P. This is the AAA daily analogue of
+  the touch-plateau P >= .25 above, and Dec 2 is its only daily
+  evidence. (5) When a tight book (spread <= .07) disagrees with both
+  drift centres, the note must name what the book could be seeing
+  (station or intraday data, price-cycle restoration). This is a
+  recording requirement, not a shading rule. Any shrink-to-book would
+  have to be a registered shadow rule graded by `core/score.py`. The
+  AAA tally: decaying pace 1-2, trailing mean 1-2 (both lost Dec 2).
+  The book's side won on Nov 28-30, Dec 1 (in the live bins; the <$3.49
+  book was a placeholder) and Dec 2. The family stays forecast-only, so
+  none of this moves money; `commodities` scoring (+0.0157, n=88) is
+  the grader.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
