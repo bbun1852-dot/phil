@@ -8868,3 +8868,8 @@ settlement retro must say whether a tally that excluded compounds would have fal
 the threshold, and whether the resolution matched the compound-inclusive count. If a
 resolution counts compounds out, delete this section. Until a test passes, a row's note
 must give both tallies, with and without compounds.
+*Status RETRO-20261203-0815:* both rows settled (Agent 40+ Yes, AI 50+ No), but this does not yet
+grade the test. AI 50+ No is consistent with either reading, because the inclusive count is >= the
+standalone count. Agent 40+ Yes is diagnostic only if the standalone Agent/agentic count (without
+Agentforce) is < 40. The Q3 FY27 transcript was not indexed at 08:15Z on Dec 3. The next retro that
+finds it does this tally and either closes the test or carries it forward.
