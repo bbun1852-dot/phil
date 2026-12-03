@@ -6538,6 +6538,26 @@ change.
   book was a placeholder) and Dec 2. The family stays forecast-only, so
   none of this moves money; `commodities` scoring (+0.0157, n=88) is
   the grader.
+  *Sharpened DEEP-2026-12-03 (fourth case; requirement (2) withdrawn):*
+  the Dec 3 3.50-3.5099 bin row (`6e783ba35b8d`, RETRO-20261203-1710)
+  met requirements (1) and (3)-(5) except the rack gap. It recorded a
+  decaying-pace centre of 3.5011 and a book centre of ~3.505, both
+  inside the bin, with P(up day) .60. It still put **.29** on the bin
+  because requirement (2) forced sd 1.3c to cover the 7d centre, and
+  a 1.3c sd caps any 1c bin at about .30. The bin won (mid .925);
+  Brier .49 vs .006 is the largest single forecast error in the window.
+  Nov 28 and Dec 1 missed with an sd that was too narrow, and Dec 3
+  missed with an sd that was too wide, so (2) is withdrawn. When the
+  centres disagree, do not inflate one sd to cover both. Weight each
+  centre by the stated P(up day)/P(down day), each with its own
+  residual sd fitted to recent daily changes, and record the result.
+  The book's side has now won on every AAA daily date
+  (Nov 28-30, Dec 1, Dec 2, Dec 3). A shrink-to-book for this family
+  is still only allowed as a registered shadow rule graded by
+  `core/score.py`. The hourly agent should register one if the
+  procedure allows. Until then, a raw estimate more than .30 away from
+  a tight AAA book (spread <= .02) needs a sourced data point the book
+  could not have, not a drift model (RETRO-20261203-1710's lesson).
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
@@ -8883,3 +8903,17 @@ before forming the estimate. If the witness has already said a word in scripted 
 subject, do not reason that they will deflect. Evidence: Huang Spy/Affair 864d88c39869 at .45
 (deflection read, Yes) was superseded by 6fc101cd0c1a at .91 once his House statement was read
 ("a spy", "My affairs"). Yes resolved.
+*Sharpened DEEP-2026-12-03 (the rest of the same hearing):* the step is one-sided as written.
+Six more Huang rows settled **No** at 20:18-20:58Z and were not graded by an hourly retro:
+Taiwan `7c76bba66a6c` .65 vs mid .605, Trump 5+ `eaaecf9b43bc` .50 vs .46, Gigawatt
+`afe046427aeb` .20 vs .085, Congress 5+ `de9e495d3ec9` .20 vs .175, Secretary of Commerce
+`6615d8b326ab` .25 vs .24 (Fifth `9cd552ae6c45` .30 was on a placeholder book). With H200
+(.82 pre-event, No), every headline Huang row sat at or above the mid. The Yes words beat the
+mid by about -.080 Brier in total; the No words lost about +.147. Net, the hearing set was
+about +.067 behind the mid over 11 rows (one correlated event). So: (1) the row note records
+the statement check result for the target word: found, not found, or no statement available.
+(2) "Not found in a published statement on the subject" is evidence for No and is weighed
+in the same way as "found". (3) A word the note cannot tie to a statement or a prior
+transcript gets no topical uplift above the mid. This is how the raw estimate is built, not a
+shading rule. The say-the-word Yes-side suspension stands. Grade the step on the
+`say-the-word` slice in `core/score.py`.
