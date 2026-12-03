@@ -8873,3 +8873,13 @@ grade the test. AI 50+ No is consistent with either reading, because the inclusi
 standalone count. Agent 40+ Yes is diagnostic only if the standalone Agent/agentic count (without
 Agentforce) is < 40. The Q3 FY27 transcript was not indexed at 08:15Z on Dec 3. The next retro that
 finds it does this tally and either closes the test or carries it forward.
+
+## Hearing word markets: read the witness's published statements first (RETRO-20261203-1815)
+
+Research step, not an estimation rule. For a "Will <witness> say X during the hearing" market,
+fetch the witness's written testimony / opening statement for this hearing, or for an earlier
+hearing on the same subject if this one is not yet posted, and search it for the target words
+before forming the estimate. If the witness has already said a word in scripted text on the same
+subject, do not reason that they will deflect. Evidence: Huang Spy/Affair 864d88c39869 at .45
+(deflection read, Yes) was superseded by 6fc101cd0c1a at .91 once his House statement was read
+("a spy", "My affairs"). Yes resolved.
