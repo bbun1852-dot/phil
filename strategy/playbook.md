@@ -8917,3 +8917,25 @@ in the same way as "found". (3) A word the note cannot tie to a statement or a p
 transcript gets no topical uplift above the mid. This is how the raw estimate is built, not a
 shading rule. The say-the-word Yes-side suspension stands. Grade the step on the
 `say-the-word` slice in `core/score.py`.
+*Sharpened DEEP-2026-12-04 (scope widened to speeches; (3) restated to fit the registry):*
+As written, (3) is a cap at the mid. The estimation-rule registry does not allow a cap
+without a slug, and all 6 slots are taken. Restated: **raw = the counted base**. That is a
+statement check, or a transcript/series k/n written in the note. A topical or "he routinely
+says X" uplift with no count behind it is an ad-hoc shade (registry, RETRO-20261028-0015).
+Write it as `rule view (topical): X`; it is not raw. If no counted base exists, the note says
+"no counted base", so that a later retro can split those rows out. No new bet gate: every
+losing row below was above the mid, where the Yes-side suspension already keeps money out.
+This applies to every scheduled-event word market (hearings, speeches,
+groundbreakings, streams), not only hearings. Settled evidence (Dec 4, RETRO-20261204-2315 /
+-2215):
+- Uncounted "routinely/typically" rows: TSMC Nvidia `4605312ab857` .74/.58 No (+.211 Brier vs
+  the mid), Stock Market `fae97db1dedc` .68/.49 No (+.222; recorded 00:19Z, 26 min after the
+  DEEP-12-03 edit, which did not reach speeches), China 5+ `8ba0d234dfa7` .52/.43 No (+.086),
+  Million/Billion 10+ `aa3eb6fdc1eb` .72/.685 Yes (-.021), and Caedrel Riot 3+ `57769b6e536b`
+  .62/.46 No ("no transcript history"; +.173). Net +.67 over 5 rows.
+- Counted rows: Wafer `5da13423f018` .25/.26 No (prior transcripts, -.005), Tariff
+  `46f962950b2e` .80/.78 Yes (-.008), SI 3+ `31c3b6c3edab` .65/.73 Yes (rally series 6/9,
+  +.050), and tree-lighting White House `e3a88553788c` .33/.49 No (1/4 transcripts, -.131).
+  Net -.095 over 4 rows.
+That is 2 events plus 1 stream, so it is small and correlated. This is a recording and gate
+change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py grade it.
