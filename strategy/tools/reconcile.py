@@ -249,13 +249,17 @@ def main():
             # Funnel lines are usually stamped during the cycle (up to
             # ~45min before "cycle done") but occasionally seconds after
             # the log line — hence the 10min grace on the other side.
+            # 2026-12-05 19:12Z FULL: widened 45 -> 60min. Since P10 the row
+            # is opened by screen.py prepare at scan time, so a long research
+            # pass pushes "cycle done" past 45min: the 16:58Z FULL's row
+            # 2026-12-05T16:12:16Z exists but sat 46min earlier (false gap).
             if not any(
-                timedelta(minutes=-10) <= done_ts - ft <= timedelta(minutes=45)
+                timedelta(minutes=-10) <= done_ts - ft <= timedelta(minutes=60)
                 for ft in funnel_ts
             ):
                 funnel_line_gaps.append(
                     f"FULL cycle logged {done_ts.isoformat()} has no funnel "
-                    f"line in the preceding 45min — every FULL appends one "
+                    f"line in the preceding 60min — every FULL appends one "
                     f"(operator mandate, playbook Funnel instrumentation)"
                 )
 
