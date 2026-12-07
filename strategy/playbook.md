@@ -8939,3 +8939,16 @@ groundbreakings, streams), not only hearings. Settled evidence (Dec 4, RETRO-202
   Net -.095 over 4 rows.
 That is 2 events plus 1 stream, so it is small and correlated. This is a recording and gate
 change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py grade it.
+
+## Strike-recurrence clauses: quiet days are not a regime change (RETRO-20261207-0115)
+
+- US x Iran Effective Ceasefire by Nov 22 (gamma 6831495) resolved No. The 5-row chain beat the
+  mid on average (dBrier -0.041). The one bad row was `9531b0cfb1ef` .76/.73 (+.045): nine
+  quiet days pushed me above the mid, and then the Nov 17 Qeshm strike reset the clock. The
+  cadence was already set (Nov 2-3, 6-7, then 17).
+- Method note (not an estimation rule; it moves no probability mechanically): in a
+  "no strike for N days" clause with an established strike cadence, a quiet stretch shorter
+  than the observed gap distribution is not evidence on its own. Write the cadence (dates of
+  the last 3 strikes) in the note. Do not go past the mid toward "quiet holds" without a
+  policy-level signal (a signed truce, a stated halt, or a mediator-announced framework).
+  One event, so this is a note; the news category slice in score.py grades it.
