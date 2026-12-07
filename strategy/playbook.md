@@ -2312,6 +2312,13 @@ would be sign-corrupted, the same failure family as the stale hand-carried
 No-side subtotals (2026-08-18/19). When writing any retro number named
 `brier_delta`, copy it from score.py output, don't recompute with your own
 sign; if quoting "how much I beat the mid by", call it something else.
+Recurrence (DEEP-2026-12-07): hourly retros flipped it three days running
+(RETRO-20261205-0415, RETRO-20261206-2012 per DEEP-2026-12-06; RETRO-20261207-2013
+wrote "Brier delta slightly negative" for 59af5c0a5c2a .95 vs mid .974,
+Yes, whose delta is +0.0018: it lost to the mid). Per-row check before
+writing a sign: (est−y)² − (mid−y)²; est farther from the outcome than the
+mid ⇒ POSITIVE. The same rule is pinned in `schedule.json` `_comment`
+because LIGHT ticks read that file, not this section.
 
 First scored window (2026-08-09/10): 54 forecasts recorded, 18 settled,
 brier_delta +0.001 (z -0.15) — estimates that agree with the market settle
