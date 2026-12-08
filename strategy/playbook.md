@@ -8986,3 +8986,9 @@ change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py gra
   the last-7-day run rate, not a 4-week mean, and widen their uncertainty. Before recording
   under the mid, look for routing news (Red Sea / Hormuz) and a week-on-week step in the
   published days, and name what was checked in the note.
+- Scope sharpened by DEEP-2026-12-08: "inside the window" means from window day 1, not only
+  the Dec 4-7 rows. Both rows recorded on Dec 2 (window day 3) also lost to the mid on the under side: 2a870a6bb9c7 Hormuz 16+ .40 vs .62
+  (+0.216) and 7808a1bbb33c Mandeb 200+ .08 vs .115 (+0.063, RETRO-20261208-2315, centred on
+  the ~182 4-week sum; it settled at 210). Rows recorded before the window opened beat the
+  mid on net. The open Dec 7-13 rows recorded on the stale centre (e.g. daed4bf43946) fall under this
+  note. Still a method note, graded by the `chokepoint-transits` slice in score.py.
