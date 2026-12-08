@@ -8959,3 +8959,14 @@ change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py gra
   the last 3 strikes) in the note. Do not go past the mid toward "quiet holds" without a
   policy-level signal (a signed truce, a stated halt, or a mediator-announced framework).
   One event, so this is a note; the news category slice in score.py grades it.
+
+## Date-specific strike markets read after the date closed (RETRO-20261208-1215)
+
+- "Israel military action against Lebanon on December 4?" (7492140) resolved No. Row
+  `50ca45219da5` recorded Yes .60 vs price .404 (+.197 vs the price) at 02:17Z Dec 5, after
+  the day had closed, with "no specific Dec4 report found". The .60 came from the
+  near-daily background rate.
+- Method note (not an estimation rule): once date D has closed, "action on D" is a fact
+  lookup. No report from the outlets that cover the theatre daily (NNA, Times of Israel, IDF
+  statements) is negative evidence and puts the estimate BELOW the base rate. Name the
+  outlets checked in the note. One event, so this is a note, not a rule.
