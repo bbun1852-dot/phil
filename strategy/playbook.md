@@ -8970,3 +8970,19 @@ change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py gra
   lookup. No report from the outlets that cover the theatre daily (NNA, Times of Israel, IDF
   statements) is negative evidence and puts the estimate BELOW the base rate. Name the
   outlets checked in the note. One event, so this is a note, not a rule.
+
+## PortWatch rows recorded inside the window: the lagged days are the book's (RETRO-20261208-1615)
+
+- The Nov30-Dec6 chokepoint set settled 25 rows at net dBrier +0.033 (category
+  `chokepoint-transits` n=29, +0.0273). Rows recorded before or early in the window beat the
+  mid (-0.059 over 14). Rows recorded Dec 4-7 lost to it (+0.877 over 11). Every one of those
+  sat under the mid: Suez 300+/310+, Mandeb 190+, Panama 195+, Hormuz 4+/5+/6+. The week was a
+  joint Red Sea surge (Suez 333 vs 295, Mandeb 210 vs 178), and it fell on the 3 lagged days
+  that live-AIS books can see and the PortWatch layer had not yet published.
+- The `feed-days-gate` counterfactual (3 rows: fd144e2449e8, 489c735f51ba, f47341e7ea66)
+  lost to the mid 3/3 on the side the gate refused, so the gate stays.
+- Method note (not an estimation rule; the 6-rule budget is full and this moves no
+  probability mechanically): for an in-window PortWatch row, fill the unpublished days with
+  the last-7-day run rate, not a 4-week mean, and widen their uncertainty. Before recording
+  under the mid, look for routing news (Red Sea / Hormuz) and a week-on-week step in the
+  published days, and name what was checked in the note.
