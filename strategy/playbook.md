@@ -7614,6 +7614,16 @@ would also have tripped max_spread). Earnings OVV subclass stays as is.
   (<=0.6, own .32/.20 vs book .23/.11) and d6161362b48e (0.7-0.8, own
   .33 vs last .68) all lost to the book; outcome 0.7-0.8. With no
   sourced consensus, China CPI brackets stay forecast-only.
+  RETRO-20261209-0415 addendum (Nov-26 print, y/y 0.5-0.6, m/m <=0.0).
+  This is the second consecutive month in which the book's concentrated
+  modal leg won. The live rows were 31f58c4412b9 (0.5-0.6, .50 vs mid
+  .61, +.098), 7b4fde798db4 (+.008) and 49bd6a3ed138 (+.022). The cause
+  was a self-built sd of ~.18 around a single-house preview (StanChart),
+  which is too wide. Method note, not a rule: when the modal leg's mid is
+  >= .55 and there is no sourced consensus, do not write a deliberate
+  against-book lean on the adjacent legs. A third repeat sends a slug rule
+  (`china-cpi-modal`) to the deep retro, and only once a rule slot is
+  free.
 
 ## DEEP-2026-10-14 rulings
 
