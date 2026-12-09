@@ -39,7 +39,7 @@ def main(ids):
             elif str(r.get("market_id")) not in want:
                 continue
             print(r.get("id"), r.get("ts", "")[:16], r.get("market_id"),
-                  r.get("outcome"), "est", r.get("est_prob"),
+                  r.get("outcome"), r.get("category"), "est", r.get("est_prob"),
                   "mkt", r.get("market_prob_at_record"), r.get("skip_reason"),
                   r.get("status", "open"))
             print("   ", (r.get("question") or "")[:90])
