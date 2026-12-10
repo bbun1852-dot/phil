@@ -9011,3 +9011,13 @@ the clock end I assumed. Judgment rule (not an estimation rule, moves no probabi
 cross-market bet fades the more confident sibling on how soon a scheduled step happens, require
 a dated procedural source for the delay. Press saying "no earlier than" does not count. Without
 one, forecast only. Such a pair is one decision for caps and grading.
+DEEP-2026-12-10 sharpening: a dated source for the *window* is not a source for the *date*. The
+Dec 7 rationale did cite one (Ynet: vote "no earlier than Thu Dec 10", "must be held by Mon Dec
+14"). The error was treating the legal ceiling as the likely date. The vote came on Thu Dec 10,
+the first permitted day. Before a clock deadline may carry a delay estimate, the source must name
+a scheduled session date, or a stated reason the bloc wants to wait. The 2021 last-but-one-day
+precedent does not qualify: with this case the two precedents split, so there is no late-in-window
+prior. The same lean was costly on the unbet ladder rows too (fc.py row_delta): Dec 11
+cdb559d09920 .33 vs mid .545, +0.242 (outside-view-veto, which kept it unbet); Dec 12
+b0d3940d51a5 +0.052. The Dec 10 row 9c954af88ea0 (.40 vs .315) was -0.109. One event: a
+method note, not a rule.

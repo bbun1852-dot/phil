@@ -33,9 +33,20 @@ def main(ids):
             if since is not None:
                 if (r.get("settled_ts") or "") < since:
                     continue
+                # DEEP-2026-12-10: print the per-row delta so retros copy it
+                # instead of hand-signing it (4 of 9 retros on 2026-12-10
+                # flipped the sign). (est-y)^2 - (mid-y)^2, y=1 iff the row's
+                # own outcome won; POSITIVE = lost to the mid. Descriptive
+                # only; score.py remains the grader.
+                est, mid = r.get("est_prob"), r.get("market_prob_at_record")
+                delta = ""
+                if r.get("status") in ("won", "lost") and isinstance(est, (int, float)) \
+                        and isinstance(mid, (int, float)):
+                    y = 1.0 if r.get("status") == "won" else 0.0
+                    delta = "row_delta %+.4f" % ((est - y) ** 2 - (mid - y) ** 2)
                 print(r.get("status"), "pbook" if r.get("best_ask_at_record", 0) and
                       (r.get("best_ask_at_record") - (r.get("best_bid_at_record") or 0)) > 0.5
-                      else "", "raw", r.get("raw_prob"), "rule", r.get("rule"))
+                      else "", "raw", r.get("raw_prob"), "rule", r.get("rule"), delta)
             elif str(r.get("market_id")) not in want:
                 continue
             print(r.get("id"), r.get("ts", "")[:16], r.get("market_id"),
