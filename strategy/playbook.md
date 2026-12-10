@@ -9002,3 +9002,12 @@ change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py gra
   the ~182 4-week sum; it settled at 210). Rows recorded before the window opened beat the
   mid on net. The open Dec 7-13 rows recorded on the stale centre (e.g. daed4bf43946) fall under this
   note. Still a method note, graded by the `chokepoint-transits` slice in score.py.
+
+## RETRO-20261210-2320 note: sibling gap on political timing
+
+Evidence: 9e15d5384f1b (formed by Dec 15, No @0.12) and df7f49d57599 (Netanyahu out by Dec 13,
+No @0.37) both lost on 2026-12-10, -$10 on one event; the government was in place days before
+the clock end I assumed. Judgment rule (not an estimation rule, moves no probability): when a
+cross-market bet fades the more confident sibling on how soon a scheduled step happens, require
+a dated procedural source for the delay. Press saying "no earlier than" does not count. Without
+one, forecast only. Such a pair is one decision for caps and grading.
