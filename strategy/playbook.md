@@ -8805,6 +8805,11 @@ are separate markets with slugs `polyv2-<sport>-...` (the only 4 v2 rows in the 
   product-release), which halves every per-category read. From now on, file AI-model
   release-date rungs as `ai-model-release` and tag them `ai-release-mid`. Use
   `product-release` only for non-AI products.
+  - *RETRO-20261211-2111:* the GPT Astra 6.3 family drifted again. 31eb7ef67ac7 was filed as
+    `product-release` and 57d7b7fdfe33 as `ai-release`. Before every `forecast.py record` on a
+    release rung, grep my last row on that market and reuse its exact `--category` and
+    `--rule ai-release-mid`. Astra 6.3 settled Yes Dec 11 with all 3 settled rows below the mid,
+    the fourth such family.
 - **Gemini Carbon settled Yes Nov 10 (RETRO-20261110-1820).** 12 rows over 9 days, all below the mid
   and all worse than it (sum dBrier about +0.99). Each one cited the lack of a Google date or
   changelog entry, which is the negative-check pattern the clause above already rules out. This
