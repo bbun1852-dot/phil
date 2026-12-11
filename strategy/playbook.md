@@ -8810,6 +8810,14 @@ are separate markets with slugs `polyv2-<sport>-...` (the only 4 v2 rows in the 
     release rung, grep my last row on that market and reuse its exact `--category` and
     `--rule ai-release-mid`. Astra 6.3 settled Yes Dec 11 with all 3 settled rows below the mid,
     the fourth such family.
+    *DEEP-2026-12-11 sharpening:* the check is against the fixed label, not the previous row.
+    Copying the last row would spread a bad label: a row after 31eb7ef67ac7 would inherit
+    `product-release`. So the `--category` is always the literal `ai-model-release`. If my last
+    row on the market carries a different label, say so in the new row's note. Only `--rule`
+    is copied from the last row. The "all below the mid" sentence covers only the by-Dec-11 rung
+    (row_delta +0.012/+0.146/+0.120). The family's Dec-10 "on" rung beat the mid
+    (d6cad923171d -0.188, 8593f3ff5810 -0.025), so the 5-row family nets about +0.065. Use the
+    score.py `ai-release-mid` line for the family verdict, not this sum.
 - **Gemini Carbon settled Yes Nov 10 (RETRO-20261110-1820).** 12 rows over 9 days, all below the mid
   and all worse than it (sum dBrier about +0.99). Each one cited the lack of a Google date or
   changelog entry, which is the negative-check pattern the clause above already rules out. This
