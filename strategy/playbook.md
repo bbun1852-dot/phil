@@ -6563,8 +6563,16 @@ change.
   is still only allowed as a registered shadow rule graded by
   `core/score.py`. The hourly agent should register one if the
   procedure allows. Until then, a raw estimate more than .30 away from
-  a tight AAA book (spread <= .02) needs a sourced data point the book
-  could not have, not a drift model (RETRO-20261203-1710's lesson).
+  a tight AAA book (spread <= .04; widened from .02 by
+  RETRO-20261212-1811) needs a sourced data point the book could not
+  have, not a drift model (RETRO-20261203-1710's lesson). Evidence for
+  the widening: `0ec150dbf03b` (Dec 12, 3.43-3.4399) recorded .30 from
+  a 1.0c-sd drift model against a .93/.97 book, with a note that the
+  book "likely [had] GasBuddy-informed input I lack". It resolved Yes:
+  Brier .49 vs .0025, the same shape as the Dec 3 .29-vs-.925 miss. The
+  .02 cut let a .04 book through the guard. If the note concedes that the
+  book knows something I don't, the raw estimate must already reflect
+  that. Recording the drift number anyway is not an honest belief.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
