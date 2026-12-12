@@ -6573,6 +6573,20 @@ change.
   .02 cut let a .04 book through the guard. If the note concedes that the
   book knows something I don't, the raw estimate must already reflect
   that. Recording the drift number anyway is not an honest belief.
+  *Sharpened DEEP-2026-12-12 (no new rule slot needed):* the
+  shrink-to-book that RETRO-20261212-1811 wanted a slot for is already
+  registered. `knife-edge-mid` covers "any self-computed distribution
+  whose centre is within 1.5 sd of the bracket edge". Both AAA misses
+  qualify. Dec 12 `0ec150dbf03b`: centre 3.442, sd 1.0c, edge 3.44, so
+  0.2 sd from the edge. Dec 3 `6e783ba35b8d`: centre 3.5011, sd 1.3c,
+  edge 3.50, so under 0.1 sd. Neither row was tagged (fc.py shows
+  `rule None`), so score.py never saw either shrink. With sd >= ~0.7c,
+  any 1c AAA bin whose centre sits within ~1c of the bin meets that
+  test. Rule: every AAA daily-bin row whose raw differs from the mid is
+  recorded with `--rule knife-edge-mid --raw-prob <raw> --est-prob
+  <mid>`. The guard and the honest-belief sentence above set what goes
+  into the raw. They are not a licence to move the raw toward the book
+  by hand and leave it untagged; a hand shrink cannot be graded.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
