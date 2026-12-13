@@ -9066,3 +9066,12 @@ prior. The same lean was costly on the unbet ladder rows too (fc.py row_delta): 
 cdb559d09920 .33 vs mid .545, +0.242 (outside-view-veto, which kept it unbet); Dec 12
 b0d3940d51a5 +0.052. The Dec 10 row 9c954af88ea0 (.40 vs .315) was -0.109. One event: a
 method note, not a rule.
+
+**Test-cricket draw markets (RETRO-20261213-1415, one event, method note not a rule).**
+AUS v NZ 1st Test Perth (7624979) was drawn. All six forecast rows sat under the mid and lost to it
+(fc.py row_delta sum +0.266, day-3 row .48 vs .61 = +0.118). The rationale weighted the venue
+("Perth Tests rarely drawn", pace and bounce) over the live match state: both first innings went
+long at ~2.4-2.6 rpo on a pitch yielding ~3 runs an over. Do the overs arithmetic first: overs
+left, the runs each side needs, and wickets a side can take per session at the observed rate. Use
+venue draw rates only as a tiebreak. The outside-view veto held the one judgment-only No edge
+unbet; it would have lost.
