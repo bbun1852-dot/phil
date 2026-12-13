@@ -9025,6 +9025,12 @@ change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py gra
   lookup. No report from the outlets that cover the theatre daily (NNA, Times of Israel, IDF
   statements) is negative evidence and puts the estimate BELOW the base rate. Name the
   outlets checked in the note. One event, so this is a note, not a rule.
+- Ahead of date D (RETRO-20261213-1615): "Israel x Lebanon on Dec 12?" (7492148) resolved
+  Yes. Row `953dca26fb22` was recorded on Dec 9 at .35 against a .50 last trade (+.17 vs the
+  price) on "lower recent tempo + govt formation week". The strike-recurrence note above
+  applies to forward-dated "action on D" markets too. A few non-qualifying days inside a
+  near-daily cadence do not justify going under the price without a policy-level signal. Name
+  the last 3 qualifying dates in the note. Method note, not a rule.
 
 ## PortWatch rows recorded inside the window: the lagged days are the book's (RETRO-20261208-1615)
 
