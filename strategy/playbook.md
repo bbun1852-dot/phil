@@ -6587,6 +6587,15 @@ change.
   <mid>`. The guard and the honest-belief sentence above set what goes
   into the raw. They are not a licence to move the raw toward the book
   by hand and leave it untagged; a hand shrink cannot be graded.
+  *DEEP-2026-12-13:* "every AAA daily-bin row" includes forecast-only
+  and wide-book rows, not just tight books under the guard. The 20:24Z
+  Dec 13 FULL recorded all three Dec 14 bins untagged: `bd41300c6624`
+  (.51 vs .95), `11e481d067b8` (.29 vs .186) and `7aaa10def5a0` (.16 vs
+  .438). Their centre of 3.4133 at sd 0.7c sits 0.47 sd from the 3.41
+  edge, which is inside the rule's scope. Each note carries an
+  unregistered "rule view (sd>=1.0c)" number instead. A number in the
+  note is not graded. Tag the row, and record the sd>=1.0c view in the
+  note only as context.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
@@ -8902,6 +8911,12 @@ Second instance (RETRO-20261213-0417): the Dec 9 "Road to Doomsday" Marvel marat
 (15 films, ~34h runtime) finished inside 54h. Press called it a "four consecutive day"
 event and a guest stream was set for Dec 12, and I had read both as the planned end
 (rows 42b55b8297cc .20, 9e76dcbf97d2 .12, 153251ac7e8f .18 vs book .31; all Yes).
+*Sharpened DEEP-2026-12-13 (fc.py row_delta, positive = lost to mid):* the evidence is
+the rows that used the press framing. 9e76dcbf97d2 .12 vs .14 scored +0.0348,
+153251ac7e8f .18 vs .31 (it faded the overnight move) scored +0.1963, and the Dec 12
+rung e590858aeac1 .55 vs .585 scored +0.0303. 42b55b8297cc (.20 vs .195, -0.0080,
+"no published schedule found") predates the framing and beat the mid, so it is not
+evidence here. The costly step was fading the move, not the base rate.
 Announced event length and guest-stream dates are marketing, not schedule. Use
 runtime plus his observed pace as the base. When the book moves sharply mid-stream,
 search for live progress before fading the move; if none can be found, record
