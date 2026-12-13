@@ -8898,6 +8898,16 @@ stories only; the GTA VI by-Nov-22 rung resolved Yes on Nov 21 against my .04 (r
 This is a method note, not an estimation rule: it moves no recorded probability
 mechanically and takes no rule slot. Category streamer-event n=6, brier_delta +0.0134.
 
+Second instance (RETRO-20261213-0417): the Dec 9 "Road to Doomsday" Marvel marathon
+(15 films, ~34h runtime) finished inside 54h. Press called it a "four consecutive day"
+event and a guest stream was set for Dec 12, and I had read both as the planned end
+(rows 42b55b8297cc .20, 9e76dcbf97d2 .12, 153251ac7e8f .18 vs book .31; all Yes).
+Announced event length and guest-stream dates are marketing, not schedule. Use
+runtime plus his observed pace as the base. When the book moves sharply mid-stream,
+search for live progress before fading the move; if none can be found, record
+market-agrees rather than fade. Both misses (n=2) ran the same way: he finished earlier
+than the framing. streamer-event n=13, brier_delta +0.0210.
+
 ## White House "full lid" markets: a pool-reported travel/photo lid counts (RETRO-20261122-1115)
 
 The daily "full lid by 6:30 PM" markets have resolved Yes when the pool report (UCSB
