@@ -9046,6 +9046,15 @@ change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py gra
   applies to forward-dated "action on D" markets too. A few non-qualifying days inside a
   near-daily cadence do not justify going under the price without a policy-level signal. Name
   the last 3 qualifying dates in the note. Method note, not a rule.
+- During date D, over the price (RETRO-20261214-1315): "Israel x Lebanon on Dec 8?"
+  (7492144) resolved No. Row `eab13d905950` was recorded at 16:3xZ Dec 8, before the day
+  closed, at .45 against a .30 last trade (+.15 over the price). The reason was near-daily
+  drone/shelling cadence, and no Dec 8-specific report had been found. Dec 4 and Dec 8 both
+  resolved No in weeks with reported drone/shelling, so the resolver's bar sits above routine
+  low-level fire. The series is now 0/4 on directional departures from the price made without
+  a named date-D report meeting that bar, in both directions (Dec 4 over, Dec 8 over, Dec 12
+  under, plus Dec 2). Method note: with no named report, the price is the estimate on either
+  side. Not a rule.
 
 ## PortWatch rows recorded inside the window: the lagged days are the book's (RETRO-20261208-1615)
 
