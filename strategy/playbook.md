@@ -6596,6 +6596,18 @@ change.
   unregistered "rule view (sd>=1.0c)" number instead. A number in the
   note is not graded. Tag the row, and record the sd>=1.0c view in the
   note only as context.
+  *DEEP-2026-12-14:* the scope covers AAA "less than / more than $X"
+  threshold rows as well as 1c bins, and an untagged hand shrink toward
+  the book is the same violation as an untagged drift number. The
+  settled evidence is `bd41300c6624`: the 3.41 bin was recorded at .51
+  against a .95 mid, resolved Yes, and scored row_delta +0.2376 by fc.py.
+  The 21:23Z Dec 14 FULL then recorded `7818253` "< $3.40 on Dec 15" as
+  `547a34faffbc`. Its drift centre was ~3.408, 0.83c from the edge, or
+  about 0.8-1.2 sd, so it is in scope. The raw was ~.30, the row was
+  hand-weighted to .83 against a .87 mid, and it was saved with `rule
+  None`. Score.py cannot grade that shrink. Record such a row as
+  `--rule knife-edge-mid --raw-prob <drift P> --est-prob <mid>`, then
+  let the rule line decide whether the book's lead is real.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
@@ -9052,8 +9064,8 @@ change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py gra
   drone/shelling cadence, and no Dec 8-specific report had been found. Dec 4 and Dec 8 both
   resolved No in weeks with reported drone/shelling, so the resolver's bar sits above routine
   low-level fire. The series is now 0/4 on directional departures from the price made without
-  a named date-D report meeting that bar, in both directions (Dec 4 over, Dec 8 over, Dec 12
-  under, plus Dec 2). Method note: with no named report, the price is the estimate on either
+  a named date-D report meeting that bar, in both directions (Dec 2 .86 over, Dec 4 .60 over,
+  Dec 8 .45 over, Dec 12 .35 under; all lost, per RETRO-20261213-1615 and this row; n=4). Method note: with no named report, the price is the estimate on either
   side. Not a rule.
 
 ## PortWatch rows recorded inside the window: the lagged days are the book's (RETRO-20261208-1615)
