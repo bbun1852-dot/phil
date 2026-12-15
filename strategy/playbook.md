@@ -9089,6 +9089,15 @@ change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py gra
   the ~182 4-week sum; it settled at 210). Rows recorded before the window opened beat the
   mid on net. The open Dec 7-13 rows recorded on the stale centre (e.g. daed4bf43946) fall under this
   note. Still a method note, graded by the `chokepoint-transits` slice in score.py.
+- Dec 7-13 update (RETRO-20261215-2015): the in-window rows recorded under this note beat
+  the mid by -0.378 over 11 non-placeholder rows, against +0.877 over 11 the week before.
+  That is one correlated week, and the note stays a method note. The rows recorded before
+  the window lost (+0.222 over 5). Most of that was Malacca 1600+ 9d77a63a0537 at .10: a
+  normal centred low by one 1419 outlier week, while the 9-week count was 3/9 >= 1600
+  (Laplace .36), and the week went Yes. Method note (moves no probability mechanically): a
+  PortWatch threshold row states the last-9-week empirical exceedance count beside the model
+  tail. When the tail is under half the Laplace rate, the note names the dated trend or
+  regime break that justifies it. Otherwise treat the gap as a centre error.
 
 ## RETRO-20261210-2320 note: sibling gap on political timing
 
