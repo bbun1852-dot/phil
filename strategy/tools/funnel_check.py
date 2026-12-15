@@ -11,8 +11,8 @@ does, run this after your last `funnel.py merge` and before committing:
   python3 strategy/tools/funnel_check.py [--last N]
 
 It exits 1 and lists every problem in the last N rows (default 3):
-`researched` / `placed` not lists, researched entries without a
-forecast_id, or forecast_ids / ledger ids that do not exist. Read-only.
+`researched` / `placed` not lists, researched entries that formed a
+probability (or give no skip reason) but have no forecast_id, or forecast_ids / ledger ids that do not exist. Read-only.
 """
 import argparse
 import json
@@ -20,6 +20,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+# skip reasons that imply a concrete probability, hence a forecast row (5b)
+FORECAST_SKIPS = {"bet", "no-edge", "market-agrees"}
 
 
 def ids(path):
@@ -49,8 +51,19 @@ def main():
         if res is not None and not isinstance(res, list):
             problems.append(f"{tag}: researched is {type(res).__name__}, must be a list of dicts")
         for e in res if isinstance(res, list) else []:
-            if not isinstance(e, dict) or not e.get("forecast_id"):
-                problems.append(f"{tag}: researched entry without forecast_id: {str(e)[:80]}")
+            if not isinstance(e, dict):
+                problems.append(f"{tag}: researched entry is not a dict: {str(e)[:80]}")
+            elif not e.get("forecast_id"):
+                # DEEP-2026-12-15: CYCLE.md 5b lets skips with no concrete
+                # probability (benchmark-unreachable, no-counted-base,
+                # already-forecast, monitor, ...) sit in `researched` without
+                # a forecast. Day 2026-12-15 raised 15 such false positives
+                # in 6 FULL rows. Flag only entries that formed a
+                # probability or carry no stated reason.
+                why = e.get("skip_reason") or e.get("reason")
+                if (not why or why in FORECAST_SKIPS
+                        or any(k in e for k in ("est_prob", "raw_prob", "est"))):
+                    problems.append(f"{tag}: researched entry without forecast_id: {str(e)[:80]}")
             elif e["forecast_id"] not in fids:
                 problems.append(f"{tag}: forecast_id {e['forecast_id']} not in forecasts.jsonl")
         pl = r.get("placed")
