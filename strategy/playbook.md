@@ -9108,9 +9108,16 @@ change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py gra
   (-0.160 over 2). Over the two weeks, the run-rate fill won once (the surge week) and broke
   even once (the reversion week). The surge did not persist, so a one-week step is not a regime
   change. Method note, still not a rule: with 0 published window days, centre between the
-  multi-week mean and the last-7 run rate. Record within about .05 of the mid unless dated
-  routing news names a cause for the step that persists. "Traffic highest since 2023" does not
-  qualify; it was cited for both weeks.
+  multi-week mean and the last-7 run rate. Do not hand-cap the recorded P "within about .05 of
+  the mid". That is a shrink toward the mid, which makes it an estimation rule (CYCLE.md step 3),
+  and the 6-rule budget is full (DEEP-2026-12-16). Instead, when that centre is within 1.5 sd of
+  the threshold, record under `knife-edge-mid` (raw = computed P, est = mid) and tag the row.
+  Two of the 6 losing rows, 310594d4b308 and d929fa252790, were already tagged this way. Their
+  mid was the better number. 9ff30023a179 was cut by hand from ~.41 to .22 and saved with `rule
+  None` (centre ~196, sd ~17, so 200+ was 0.24 sd from the edge). The book was at .13 and the
+  row resolved No. The scorer lost that paired event. Otherwise record the computed P.
+  Bet only if dated routing news names a cause for the step that persists. "Traffic highest
+  since 2023" does not qualify; it was cited for both weeks.
 
 ## RETRO-20261210-2320 note: sibling gap on political timing
 
