@@ -9098,6 +9098,19 @@ change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py gra
   PortWatch threshold row states the last-9-week empirical exceedance count beside the model
   tail. When the tail is under half the Laplace rate, the note names the dated trend or
   regime break that justifies it. Otherwise treat the gap as a centre error.
+- Dec 7-13 correction (RETRO-20261216-0015): the -0.378 above covered only the 11 lower
+  thresholds that settled first. The 6 in-window upper-threshold rows settled Dec 16 and lost
+  +0.378 between them (Suez 300+ e06f7d8229a3 .75 vs .64 +0.153, Suez 310+ beff26d1893d
+  +0.053, Mandeb 195+ f3d8f4498dfe +0.074, 200+ 9ff30023a179/310594d4b308 +0.049, 190+
+  d929fa252790 +0.050). So the in-window total for the week is about 0.000 over 17 rows. The
+  week landed at Suez 298 and Mandeb 184. That is the prior 4-6 week mean (~305 / ~182), not the
+  Nov30-Dec6 run rate (333 / 210). The two pre-window rows centred on the old mean beat the mid
+  (-0.160 over 2). Over the two weeks, the run-rate fill won once (the surge week) and broke
+  even once (the reversion week). The surge did not persist, so a one-week step is not a regime
+  change. Method note, still not a rule: with 0 published window days, centre between the
+  multi-week mean and the last-7 run rate. Record within about .05 of the mid unless dated
+  routing news names a cause for the step that persists. "Traffic highest since 2023" does not
+  qualify; it was cited for both weeks.
 
 ## RETRO-20261210-2320 note: sibling gap on political timing
 
