@@ -9158,3 +9158,11 @@ long at ~2.4-2.6 rpo on a pitch yielding ~3 runs an over. Do the overs arithmeti
 left, the runs each side needs, and wickets a side can take per session at the observed rate. Use
 venue draw rates only as a tiebreak. The outside-view veto held the one judgment-only No edge
 unbet; it would have lost.
+
+**CLI-resolved weather: MM is a live outcome (RETRO-20261218-2011, one event, sourcing note not a rule).**
+Miami rain Dec 17 (7860160, f5af44cc9b49) recorded .93 Yes because IEM ASOS showed 0.97" at KMIA. It
+resolved No: the market rules treat a governing CLI that shows PRECIPITATION "M"/"MM" as 0.00, and the
+4:27PM prelim CLI already showed MM. The final CLI kept it. The ASOS/IEM figure is evidence about the
+weather, not the resolving fact. When the latest CLI shows the resolving field as M/MM, do not call the
+market fact-final. Weigh "the final CLI keeps MM" as a real outcome and not a ~5% tail. A bid that
+collapsed under a high last trade (.133 vs .88 here) is the book pricing that risk, not staleness.
