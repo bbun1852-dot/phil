@@ -6608,6 +6608,18 @@ change.
   None`. Score.py cannot grade that shrink. Record such a row as
   `--rule knife-edge-mid --raw-prob <drift P> --est-prob <mid>`, then
   let the rule line decide whether the book's lead is real.
+  *RETRO-20261218-1711 (compliance case; no new requirement):* the Dec 18
+  ladder is the first one where every row followed the full method.
+  The 02:23Z supersedes (`aa3b79b3bd0b`, `56c3c58a8e0f`, `55d7112e67db`)
+  recorded the rack gap, the 7d, decay and book centres, and P(up day).
+  They were mixture-weighted and tagged `knife-edge-mid`. The 3.35 bin
+  won at .70 against a .66 mid, and <3.35 (.09) and the 3.36 bin (.15)
+  both lost. The first read at 20:23Z had not done the rack gap. It put
+  .24 on <3.35 against a tight .005/.02 book, and the book side won
+  again. That first read was inside the .30 guard, so the guard did not
+  apply. The fix is to do the rack-gap read before the first record,
+  not to supersede afterwards. Grade the method only through the
+  `knife-edge-mid` line and the `commodities` slice.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
