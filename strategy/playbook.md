@@ -6620,6 +6620,17 @@ change.
   apply. The fix is to do the rack-gap read before the first record,
   not to supersede afterwards. Grade the method only through the
   `knife-edge-mid` line and the `commodities` slice.
+  *Sharpened DEEP-2026-12-18:* the ".66 mid" above is a last trade on a
+  .66/.96 book. The ladder's book centres were the recorded `rule_prob`
+  values: .81 for 3.35, .0125 for <3.35 and .17 for 3.36. Against those,
+  the full-method raws lost on two of three rows. The 3.35 bin scored
+  .09 vs .036 and <3.35 scored .0081 vs .0002. Only 3.36 won, .0225 vs
+  .0289. So the book side beat even the full method on this ladder.
+  The headline mids are last trades (.349 and .35 on .002/.345 and
+  .01/.35 books), and they make the row_deltas look about .21 better
+  than they are. Do not cite fc.py row_delta on a wide-book AAA row as
+  evidence for the method. Also, per the rule text above, `--est-prob`
+  is the mid; these rows set est = raw.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
