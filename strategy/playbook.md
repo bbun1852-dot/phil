@@ -6833,6 +6833,14 @@ read. The 90-day legs stay forecast-only (`unvalidated-method`).
   the base rate of a fresh long silence (write that rate in the note) -
   do not carry the previous gap's regime. 2/3 events; postcount n=51 at
   +0.0316, bar stands (revisit condition <= 0 at n >= 50 not met).
+  Event #3 (RETRO-20261219-1911), opposite direction: Musk Dec17-19 rows at
+  06:26Z and 11:24Z Dec19 leaned to 90-114 on a live 4.4h gap and an
+  expected repeat of the Dec18 9h sleep gap; 115-139 won, all four late rows
+  worse than the mid. The live gap was SHORTER than the source's longest gap,
+  so the trigger above was not met. Guard: every postcount note that weights
+  a quiet stretch states the live gap length AND the longest gap in the
+  source series; if live < longest, use the unconditioned read (any
+  wake-burst precedent inside the remaining window counts toward it).
 - **Thin upper tail in judgment mixtures (RETRO-20261008-2220).** Musk wk
   Oct2-9: the 22:18Z Oct6 mixture (cum 102, quiet w0.15 N(20,10) + active
   w0.85 N(82,22) over 65.7h) put 220+ at 0.045; every bracket through
