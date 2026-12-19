@@ -6631,6 +6631,18 @@ change.
   than they are. Do not cite fc.py row_delta on a wide-book AAA row as
   evidence for the method. Also, per the rule text above, `--est-prob`
   is the mid; these rows set est = raw.
+  *RETRO-20261219-1711 (non-compliance case, Dec 19 ladder):* the 22:30Z
+  Dec 18 first read (`38f2cbe301e2` .65 on 3.35, `d0c14dc5cde6` .16 on
+  3.34) centred on a decay pace of -0.6c with sd .5c (last drops
+  2.04/1.74/1.31/0.65c). It never wrote the trailing-mean centre (-1.44c,
+  3.3453, in the 3.34 bin) or the book centre (3.34 mid .545). AAA
+  printed 3.3491 (-1.06c), so 3.34 won. Requirement, before the FIRST
+  record of an AAA ladder: write the decay centre, the trailing-mean
+  centre (mean of the last 4 daily changes) and the book centre as
+  numbers. If the decay and trailing-mean centres land in different bins,
+  build the raw as the DEEP-2026-12-03 mixture of both. Never use one
+  centre alone. The raw must also match the note's own stated
+  distribution: N(0.6, 0.5) gives the 3.34 bin about .23, not .16.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
