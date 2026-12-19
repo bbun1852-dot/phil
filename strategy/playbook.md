@@ -221,6 +221,10 @@ Rank every candidate by WHY the market should be wrong, strongest first:
    `4d5a4304a4d0`, `3cce11272d9d`, `1399450675ba`, `2c4c6a2adc0a`;
    P(0/7 | own ests) ≈ 1%). It requires `risk.json min_edge_book_devig`
    (0.07), not the base `min_edge`, and a power devig (see Estimation).
+   Forecast rows too (RETRO-20261219-2311): record the POWER value, not a
+   prop/power midpoint — `7eac41fc26df` (Barca Dec19, won) logged the midpoint
+   .855 where power gave .868-.870 vs a .875 book; the midpoint cost +0.0054
+   Brier for no information. Heavy favorites are where the two methods differ.
    Confirmed 2026-07-31/08-01 at zero cost: ~12 clean benchmarks devigged
    across MLB/WNBA/soccer, every tight PM book matched the devigged line
    within 1-2 cents (cycle logs 17:11Z–02:12Z).
