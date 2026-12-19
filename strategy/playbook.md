@@ -225,6 +225,13 @@ Rank every candidate by WHY the market should be wrong, strongest first:
    prop/power midpoint — `7eac41fc26df` (Barca Dec19, won) logged the midpoint
    .855 where power gave .868-.870 vs a .875 book; the midpoint cost +0.0054
    Brier for no information. Heavy favorites are where the two methods differ.
+   *Sharpened DEEP-2026-12-19:* the +0.0054 is the row_delta against the
+   .875 mid, not the cost of choosing the midpoint over power. Against
+   power (.869) the midpoint cost about +0.004 on the Barca leg and
+   about +0.001 on the draw leg (`7fb6abdbbd15`: .09 vs power ~.083,
+   draw lost). Power alone would still have trailed the book by about
+   +0.0015. This is a consistency fix with the existing bet-side power
+   rule. It is not evidence that devig beats a tight PM book.
    Confirmed 2026-07-31/08-01 at zero cost: ~12 clean benchmarks devigged
    across MLB/WNBA/soccer, every tight PM book matched the devigged line
    within 1-2 cents (cycle logs 17:11Z–02:12Z).
@@ -6633,8 +6640,11 @@ change.
   The headline mids are last trades (.349 and .35 on .002/.345 and
   .01/.35 books), and they make the row_deltas look about .21 better
   than they are. Do not cite fc.py row_delta on a wide-book AAA row as
-  evidence for the method. Also, per the rule text above, `--est-prob`
-  is the mid; these rows set est = raw.
+  evidence for the method. *Corrected DEEP-2026-12-19:* stored
+  `est_prob = raw_prob` on a tagged row is NOT a slip. CYCLE.md step 5b:
+  pass the rule's value (the mid) as `--est-prob`; in shadow forecast.py
+  stores the raw as `est_prob` and the mid as `rule_prob`. Check
+  `rule_prob`, not `est_prob`, when auditing these rows.
   *RETRO-20261219-1711 (non-compliance case, Dec 19 ladder):* the 22:30Z
   Dec 18 first read (`38f2cbe301e2` .65 on 3.35, `d0c14dc5cde6` .16 on
   3.34) centred on a decay pace of -0.6c with sd .5c (last drops
@@ -6647,6 +6657,17 @@ change.
   build the raw as the DEEP-2026-12-03 mixture of both. Never use one
   centre alone. The raw must also match the note's own stated
   distribution: N(0.6, 0.5) gives the 3.34 bin about .23, not .16.
+  *Sharpened DEEP-2026-12-19:* the 3.34 bin needs a drop of 0.98-1.97c,
+  so N(0.6, 0.5) gives .22. N(1.44, 0.5) gives .68, and the equal
+  mixture this requirement asks for gives about .45. The book centre was
+  .575 (.30/.85 book) and the bin won. Brier: .16 scored .71, the mixture
+  .30 and the book .18. The requirement removes most of the loss, but
+  the book still led. It is a hygiene step and does not show that a
+  model beats the book. Grade it only through the `knife-edge-mid` line
+  (SHADOW, paired -0.0174 at 152 settled / 60 events on Dec 19). The
+  first compliant ladder is Dec 20: `e0adf9898f9f` (3.34, .40 vs
+  rule_prob .845), `38767e475e8d` (3.33, .49 vs .185) and `ce6bb23f5ed8`
+  (3.35, .07 vs .06), all still open.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
