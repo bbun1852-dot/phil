@@ -9222,3 +9222,11 @@ resolved No: the market rules treat a governing CLI that shows PRECIPITATION "M"
 weather, not the resolving fact. When the latest CLI shows the resolving field as M/MM, do not call the
 market fact-final. Weigh "the final CLI keeps MM" as a real outcome and not a ~5% tail. A bid that
 collapsed under a high last trade (.133 vs .88 here) is the book pricing that risk, not staleness.
+
+**Crypto-touch vol shades go in the note, not in raw (RETRO-20261220-1511, one event, recording note not a rule).**
+BTC dip $46k Dec 20 (7935531, 00b7b470675e) recorded .66 below the mid .72, although touch.py on DVOL gave
+.771 and touch_rule p_rule .7456. A quiet-Sunday realized-vol shade produced the .66. It touched, +0.037 vs
+the mid. Under the registry's Consequences clause, a situational shade on an estimator's base is a shade.
+Record touch.py's output (or p_rule) as raw and write the shaded value in the note as
+`rule view (realized-vol): X`. This keeps the estimator gradable. It changes no gate, and touch stays
+`unvalidated-method`.
