@@ -6679,6 +6679,16 @@ change.
   question "does the book's centre beat mine" is answered only by the
   `knife-edge-mid` line (paired -0.0205, ci99.5 [-0.0543,+0.0132] at
   155/61 on Dec 20). Do not tally it here.
+  *Sharpened DEEP-2026-12-20:* the .40 on 3.34 matches the note's own
+  mixture: decay N(3.3406, .45c) puts ~.53 in the bin, trailing-mean
+  N(3.3372, .45c) ~.27, and the equal mix ~.40. So this was a compliant
+  read, not a recording slip. Against the recorded mids (.94/.145/.06),
+  fc.py row_deltas are +0.356/+0.219/+0.001, +0.577 for the ladder (Dec 19:
+  +0.66). On both days the book centre was closer than both of our
+  centres, and the misses had opposite signs (decay too shallow Dec 19,
+  trailing-mean too deep Dec 20). That is two events and no verdict. It
+  goes only to `knife-edge-mid`, which moved -0.0174 -> -0.0205 across
+  the window with ci99.5 still spanning 0.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
@@ -9241,3 +9251,8 @@ the mid. Under the registry's Consequences clause, a situational shade on an est
 Record touch.py's output (or p_rule) as raw and write the shaded value in the note as
 `rule view (realized-vol): X`. This keeps the estimator gradable. It changes no gate, and touch stays
 `unvalidated-method`.
+*Sharpened DEEP-2026-12-20:* Brier on the touched outcome: touch.py .771 scores .052, the mid .72 scores
+.078, and the recorded .66 scores .116. One row, so this is no evidence for touch.py beyond keeping it
+gradable. Scope: the note covers shades on the vol INPUT. A resolution-mechanics adjustment (daily closes
+vs a continuous touch, as on 2Y >=4.90 `b7a22ef2ea26`, .545 -> .38) changes the event being priced and
+stays in raw, with touch.py's continuous value written in the note.
