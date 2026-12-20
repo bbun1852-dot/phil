@@ -18,6 +18,9 @@ Usage:
       The verification query from operator-notes: live-market count, volume
       range, end dates, and sample questions for one tag, so the cycle can
       judge resolution mechanics before touching discovery.py.
+  python3 strategy/tools/tags.py of <market_id>
+      Tags on one market and its parent event(s): find where a known
+      market's tag moved when a discovery tag goes empty.
 
 Weekly-cadence intent (agent-owned pacing): spot-check a handful of tags,
 fold winners into discovery.py with the evidence in the retro, and re-check
@@ -70,6 +73,28 @@ def cmd_check(args):
               f"{(m.get('question') or '')[:75]}")
 
 
+def cmd_of(args):
+    """Tags carried by one market and its parent event(s). Added 2026-12-20
+    03:3xZ: tag 100343 (mention-markets) went to 0 live markets on 12-20 and
+    `grep mention` finds no replacement; reading the tags off a known mention
+    market is how to find where they moved."""
+    m = pmapi.get_json(f"{pmapi.GAMMA}/markets/{args.market_id}",
+                       {"include_tag": "true"})
+    print(f"market {args.market_id}: {(m.get('question') or '')[:75]}")
+    for t in m.get("tags") or []:
+        print(f"  market tag {t.get('id'):>8}  {t.get('slug','')[:40]:<40}  {t.get('label','')[:40]}")
+    for ev in m.get("events") or []:
+        eid = ev.get("id")
+        try:
+            e = pmapi.get_json(f"{pmapi.GAMMA}/events/{eid}")
+        except Exception as exc:  # noqa: BLE001 - report and go on
+            print(f"  event {eid}: fetch failed {str(exc)[:80]}")
+            continue
+        print(f"  event {eid}: {(e.get('title') or '')[:60]}")
+        for t in e.get("tags") or []:
+            print(f"    event tag {t.get('id'):>8}  {t.get('slug','')[:40]:<40}  {t.get('label','')[:40]}")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -85,6 +110,9 @@ def main():
     cp.add_argument("tag_id")
     cp.add_argument("--min-volume", type=int, default=0)
     cp.set_defaults(fn=cmd_check)
+    op = sub.add_parser("of")
+    op.add_argument("market_id")
+    op.set_defaults(fn=cmd_of)
     args = p.parse_args()
     args.fn(args)
 
