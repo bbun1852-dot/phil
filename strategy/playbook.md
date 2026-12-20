@@ -6668,6 +6668,17 @@ change.
   first compliant ladder is Dec 20: `e0adf9898f9f` (3.34, .40 vs
   rule_prob .845), `38767e475e8d` (3.33, .49 vs .185) and `ce6bb23f5ed8`
   (3.35, .07 vs .06), all still open.
+  *RETRO-20261220-1715 (compliance case, Dec 20 ladder, settled):* AAA
+  printed 3.3424 (-0.67c). The 3.34 bin won. Centre errors: trailing-mean
+  3.3372 was -0.52c (wrong bin), decay 3.3406 was -0.18c, and the book's
+  ~3.343 was +0.06c. Row Brier, raw vs rule_prob: 3.34 .36 vs .024,
+  3.33 .24 vs .034, 3.35 .005 vs .004. So the full method lost to the book
+  on the two live bins. The miss went the opposite way from Dec 19: the
+  drop decelerated, where on Dec 19 it re-accelerated. That makes it no
+  case for reweighting the mixture. Keep the method and keep tagging. The
+  question "does the book's centre beat mine" is answered only by the
+  `knife-edge-mid` line (paired -0.0205, ci99.5 [-0.0543,+0.0132] at
+  155/61 on Dec 20). Do not tally it here.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
