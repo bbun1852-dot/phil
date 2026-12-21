@@ -9265,6 +9265,13 @@ the reported death happens in a mental, dream, vision or alternate space, or is 
 sites, treat the rules reading as the main uncertainty, not a ~15% tail. Spoiler articles show what
 happens on screen. They do not show how UMA will read it. A wide book (.315/.60 here) is the market
 pricing that dispute. The wide-spread veto held it unbet and saved $5.
+*Sharpened DEEP-2026-12-21:* the trigger is the venue, not the sourcing. Loki dies (2772252,
+`2ea28939a7a8`) was also sourced only from post-release spoiler reports. It was an offscreen physical
+death, recorded at .70 vs mid .68, and it resolved Yes (row_delta -0.012). The Thor and Ant-Man siblings
+named in the Prof X note also resolved Yes. A spoiler-only report of a physical, on-plane death does not by
+itself move the rules reading into the main uncertainty. Spoiler sourcing alone gets the normal tail. Keep
+the wider band for a death in a mental, dream, vision or alternate space. Row_delta for Prof X: +0.317
+(.85 vs .637, No). Evidence is two events, so this stays a note.
 
 **Rotten Tomatoes Tomatometer ladders: count from the live page (RETRO-20261221-1712, one event, method note not a rule).**
 Avengers: Doomsday (7891186/7891187/7881967) ended at 40%. The rows read the RT page directly: score and
@@ -9275,3 +9282,11 @@ the count. Method: write score, review count, fresh count and late fresh rate in
 of new reviews needed to cross each rung. Size a rounding tail only from a known rule, and say so when the
 rule is unknown. Record every rung of one film under the same category tag (`film-rt-score`). This event was
 split across `film-rt-score` and `countable-metric`, and the category tag is immutable.
+*Sharpened DEEP-2026-12-21:* three of these rows carried `knife-edge-mid`: >=41 at 19Z (`511865392116`),
+>=41 at 21Z (`4a42e328df13`) and >=40 (`ffda9d464d70`). fc.py row_deltas against the recorded mids:
+-0.319, -0.104 and +0.038. On net the mid lost this ladder by ~.39 Brier. That is most of why
+`knife-edge-mid` moved from paired -0.0205 to -0.0176 (159 settled, 64 events, ci99.5
+[-0.0512,+0.0160]). The 21Z WTI >81 row `77df073bd58b` went the other way, with the rule's .85 beating raw .76.
+One RT event does not change the rule: grading stays with score.py. Keep tagging a page-count drift row
+`knife-edge-mid` when its centre is within 1.5 sd of the rung. Do not tag a pure fact read with no drift
+model, as on AAA `c88069ed7730`.
