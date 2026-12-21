@@ -9265,3 +9265,13 @@ the reported death happens in a mental, dream, vision or alternate space, or is 
 sites, treat the rules reading as the main uncertainty, not a ~15% tail. Spoiler articles show what
 happens on screen. They do not show how UMA will read it. A wide book (.315/.60 here) is the market
 pricing that dispute. The wide-spread veto held it unbet and saved $5.
+
+**Rotten Tomatoes Tomatometer ladders: count from the live page (RETRO-20261221-1712, one event, method note not a rule).**
+Avengers: Doomsday (7891186/7891187/7881967) ended at 40%. The rows read the RT page directly: score and
+review count, plus the fresh rate of reviews added since the last read as the drift. The >=42 No bet
+(ed69fd8e446b, +$0.50) and both >=41 rows (.22 and .10 vs mids .61 and .34) beat a book that lagged the page.
+The >=40 row (.80 vs .951) lost to the mid. Its .20 drop tail rested on an unknown RT rounding rule, not on
+the count. Method: write score, review count, fresh count and late fresh rate in the note. Compute the number
+of new reviews needed to cross each rung. Size a rounding tail only from a known rule, and say so when the
+rule is unknown. Record every rung of one film under the same category tag (`film-rt-score`). This event was
+split across `film-rt-score` and `countable-metric`, and the category tag is immutable.
