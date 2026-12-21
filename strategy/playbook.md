@@ -9256,3 +9256,12 @@ Record touch.py's output (or p_rule) as raw and write the shaded value in the no
 gradable. Scope: the note covers shades on the vol INPUT. A resolution-mechanics adjustment (daily closes
 vs a continuous touch, as on 2Y >=4.90 `b7a22ef2ea26`, .545 -> .38) changes the event being priced and
 stays in raw, with touch.py's continuous value written in the note.
+
+**Film death markets: the venue of the death is the question (RETRO-20261221-0315, one event, sourcing note not a rule).**
+Professor X dies in Avengers: Doomsday (7752860, bdd1a4da9c53) was recorded at .85 Yes. Two post-release
+spoiler reports said Xavier was killed "while he was inside Sentry's mind". It resolved No after a second
+UMA proposal. The rules exclude visions, dreams, hallucinations and "deliberately ambiguous" fates. When
+the reported death happens in a mental, dream, vision or alternate space, or is reported only by spoiler
+sites, treat the rules reading as the main uncertainty, not a ~15% tail. Spoiler articles show what
+happens on screen. They do not show how UMA will read it. A wide book (.315/.60 here) is the market
+pricing that dispute. The wide-spread veto held it unbet and saved $5.
