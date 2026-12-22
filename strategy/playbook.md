@@ -9217,6 +9217,22 @@ change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py gra
   row resolved No. The scorer lost that paired event. Otherwise record the computed P.
   Bet only if dated routing news names a cause for the step that persists. "Traffic highest
   since 2023" does not qualify; it was cited for both weeks.
+- Dec 14-20 update (RETRO-20261222-2015): 26 PortWatch rows settled about +0.53 net
+  against the mid. Pre-window rows lost too (about +0.45 over 9 recorded Dec 13), so the
+  pre-window advantage noted above did not hold. Hormuz was most of it. b368821ea096 (24+ at
+  .10 vs .235, Yes) centred on a 4-week mid-Nov downshift under a 9-week Laplace rate of
+  about .36. "Downshift mid-Nov" describes the data and is not a dated cause, so the
+  under-half-Laplace check above should have treated it as a centre error. Malacca 1550+
+  7cddecfa52dc (.58 vs .445, No) was pulled over the mid by the last-7 run rate. Over three
+  weeks the run-rate fill is 1 win, 1 even, 1 loss. Method notes (move no probability
+  mechanically): (a) a step read off the series is never the dated regime break that the
+  under-half-Laplace check asks for; (b) with 0 published window days, centre on the
+  multi-week mean and use the last-7 run rate only to widen sd. **Allocation (binding for
+  research selection):** `chokepoint-transits` is behind the mid at n=65 (+0.0246, score.py
+  2026-12-22). PortWatch week rows are no longer a default research fill. Research one only
+  when dated routing news (a named Red Sea / Hormuz / Panama event with a date) gives the
+  book a reason to lag. Otherwise skip it with no forecast row, and name the skip in the
+  funnel. Revisit when the slice crosses back to <= 0 or at the next deep retro.
 
 ## RETRO-20261210-2320 note: sibling gap on political timing
 
