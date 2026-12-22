@@ -3140,6 +3140,16 @@ RETRO-20261026-2215 note (no directional revision prior without a dated
 genre precedent); both removed. The press-centre rule above covers Fri/Sat
 rows with the book BELOW the press, not this shape. Box-office forecasts
 n=61, brier_delta +0.0280. Still no-bet.
+Tally (RETRO-20261222-0020, evidence `96edcc38c804`, `21c939c05067`,
+`d9722ba5f193`, `0076588b2ea7`): Avengers: Doomsday OW landed 360-400M (BOP
+Sat 377M). The pre-release >=400M rows mixed press tracking (300-400M) with the
+presale/fan cluster (410-450M) and sat .62-.77 under a .83-.915 book. All three
+beat the mid (-0.330/-0.227/-0.244). That is the mirror of Hunger Games, where
+the presale cluster was right: one event each way, so the mixture note stands
+and neither cluster gets a weight prior. The post-review row (Dec 16, .62 vs
+.5365 after the book had repriced) faded the move and lost (+0.097). Event
+net about -0.70 over 11 rows. Box-office forecasts n=68, brier_delta +0.0270.
+Still no-bet.
 
 ### Frozen hand table (all rows, original order)
 
