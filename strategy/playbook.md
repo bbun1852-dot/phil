@@ -9330,3 +9330,16 @@ input. Use news snippets only as a cross-check, and write any gap as a caveat in
 disagreement from it. `commodities` forecasts: n=113, dB +0.0157. WSV totals
 (`core/counterfactual.py ledger --skip-reason wide-spread-veto`): 381 rows, 151W/171L, CF -$361.45,
 dBrier -0.0102. The WTI >81 veto saved $5.
+Rechecked DEEP-2026-12-23: `counterfactual.py ledger --skip-reason wide-spread-veto` now gives 388 rows,
+153W/175L, CF -$362.02, dBrier -0.0097. `commodities` n=115, dB +0.0154. The note stands.
+
+**Headline PCE MoM bridged from CPI: an unsourced energy weight is not a centre (DEEP-2026-12-23, one release, method note not a rule).**
+Nov 2026 PCE (BEA Dec 23). The post-CPI hand build (`3ec04c2ec1dc`) used an unsourced 2.5% gasoline weight
+on CPI gasoline -8.6% and put headline MoM at -0.01 (sd .065). It recorded <=0.0 at .72 vs mid .45 (No,
+row_delta +0.316) and 0.1 at .23 vs .435 (`70c899bde4c3`, Yes, +0.274). The print landed in the 0.1 bin.
+The same release's YoY 3.7 row (`9799c0a6e668`, .58 vs .88, No) beat the mid (-0.438), so the release nets
+about +0.11 over 9 rows. The miss is the MoM centre, not the YoY read. Method: take the energy weight from a
+cited source (BEA underlying detail or a named bank's CPI-to-PCE translation). If it cannot be cited, set
+the sd to at least the spread of the published nowcasts (Cleveland, GS, BofA, Oxford) before computing the
+bin. Correction: RETRO-20261223-1615 read the 0.1 row as a win and the YoY 3.7 row as a loss to the market.
+Both are the other way round (fc.py `outcome` is the Yes resolution, not our result).
