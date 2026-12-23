@@ -3149,6 +3149,10 @@ the presale cluster was right: one event each way, so the mixture note stands
 and neither cluster gets a weight prior. The post-review row (Dec 16, .62 vs
 .5365 after the book had repriced) faded the move and lost (+0.097). Event
 net about -0.70 over 11 rows. Box-office forecasts n=68, brier_delta +0.0270.
+The "higher-brackets" sibling ladder of the same event settled 3 days late
+(RETRO-20261223-0615, 6 rows, net about -0.46): same mixture read, same
+direction, so it is the same event and not a second instance. Box-office
+forecasts n=73, brier_delta +0.0263.
 Still no-bet.
 
 ### Frozen hand table (all rows, original order)
