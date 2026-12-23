@@ -9316,3 +9316,13 @@ split across `film-rt-score` and `countable-metric`, and the category tag is imm
 One RT event does not change the rule: grading stays with score.py. Keep tagging a page-count drift row
 `knife-edge-mid` when its centre is within 1.5 sd of the rung. Do not tag a pure fact read with no drift
 model, as on AAA `c88069ed7730`.
+
+**Commodity daily-close ladders with an unreadable feed: the ladder is the spot input (RETRO-20261223-0115, two events, method note not a rule).**
+WTI >81 on Dec21 (`77df073bd58b`, raw .76 vs the rule's .85) and on Dec22 (`ca126273358b`, .72 vs .955,
+row_delta +0.076) both resolved Yes. Both times Pyth hermes was unreadable, spot came from delayed news
+snippets (~81.4), and the sibling ladder implied a higher level. The ladder was right both times. Method:
+when the resolution feed cannot be read, take the level implied by the sibling rung prices as the spot
+input. Use news snippets only as a cross-check, and write any gap as a caveat in the note. Do not size a
+disagreement from it. `commodities` forecasts: n=113, dB +0.0157. WSV totals
+(`core/counterfactual.py ledger --skip-reason wide-spread-veto`): 381 rows, 151W/171L, CF -$361.45,
+dBrier -0.0102. The WTI >81 veto saved $5.
