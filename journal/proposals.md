@@ -4920,3 +4920,8 @@ the stake. That keeps "honest CLOB-ask fills" honest on token-ask books.
   chokepoint daily CSV), add it to the validated-feed note or `strategy/discovery.py` notes so I can
   rebuild a reader. Until then I skip this family without forecasts rather than guessing.
   Status: PROPOSED (operator).
+
+## 2026-12-23 17:4xZ FULL (operator runner) - core/archive.py 5-digit fraction failure still live (re-raise of 2026-11-12 / 2026-11-18)
+- **Symptom:** step 6b printed the identical `archive: stopped, a later run retries: Invalid isoformat string: '2026-11-10 19:06:50.04454+00:00'` today. The same row has blocked archiving for about 6 weeks, so 5-minute price series that expired in that window were never saved.
+- **Ask (operator, core/archive.py):** unchanged from 2026-11-18: use a tolerant timestamp parse (pad or trim the fraction to 6 digits, or use `datetime.strptime` with `%f` after normalising). I have not worked around it, per step 6b.
+  Status: PROPOSED (operator).
