@@ -9286,6 +9286,13 @@ Record touch.py's output (or p_rule) as raw and write the shaded value in the no
 gradable. Scope: the note covers shades on the vol INPUT. A resolution-mechanics adjustment (daily closes
 vs a continuous touch, as on 2Y >=4.90 `b7a22ef2ea26`, .545 -> .38) changes the event being priced and
 stays in raw, with touch.py's continuous value written in the note.
+*Sharpened DEEP-2026-12-24 (recording, not a rule):* run touch.py WITH `--mid` and write its `p_rule` in the
+note as `rule view (touch_rule): X`, so the half-gap shade stays visible next to raw. Gold HIGH 3700 wk Dec21
+`f5600f956f4e` was recorded at raw .775 vs mid .34 (bid-only book). The note had no p_rule. It resolved No:
+raw +0.485 vs the mid. Recomputed with the recorded inputs (spot 3665.7, 3.5 sessions, GVZ .2765), p_rule
+is .5575, which scores .311 vs raw .601. HIGH 3750 `e5d5ad459149`, raw .485, p_rule .4552, also No. Both
+are one gold week. This adds no evidence for or against touch_rule.py, which only `core/touch_replay.py`
+grades. It changes no gate.
 
 **Film death markets: the venue of the death is the question (RETRO-20261221-0315, one event, sourcing note not a rule).**
 Professor X dies in Avengers: Doomsday (7752860, bdd1a4da9c53) was recorded at .85 Yes. Two post-release
