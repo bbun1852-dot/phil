@@ -86,8 +86,13 @@ def iso(ts):
 
 
 def parse_ts(s):
-    """Gamma's two formats: 2026-10-20T04:00:00Z and 2026-10-20 04:11:08.07+00."""
-    return int(dt.datetime.fromisoformat(re.sub(r"(Z|\+00)$", "+00:00", s)).timestamp())
+    """Gamma's two formats: 2026-10-20T04:00:00Z and 2026-10-20 04:11:08.07+00.
+
+    Gamma drops a fraction's trailing zeros, and Python 3.10 reads only 3 or 6
+    digits, so the fraction is padded or cut to 6."""
+    s = re.sub(r"(Z|\+00)$", "+00:00", s)
+    s = re.sub(r"\.(\d+)", lambda m: "." + m[1][:6].ljust(6, "0"), s)
+    return int(dt.datetime.fromisoformat(s).timestamp())
 
 
 # --------------------------------------------------------------------- books
