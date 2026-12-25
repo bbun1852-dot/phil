@@ -96,8 +96,8 @@ for i in $(seq 1 "$CYCLES"); do
     continue
   fi
 
-  # Model per tick (operator, 2026-09-23): Opus 5.5 for any tick that may run
-  # FULL or TRIGGERED, Sonnet 5 for a tick CYCLE.md step 0/0b will run LIGHT.
+  # Model per tick (operator, 2026-09-23; 5.6 since 2026-12-25): Opus for any tick that may run
+  # FULL or TRIGGERED, Sonnet for a tick CYCLE.md step 0/0b will run LIGHT.
   # Pinned because an unpinned `claude -p` takes the account-level default,
   # which follows the model last picked in any interactive session: from
   # 2026-09-08 to 2026-09-21 that ran these cycles on Fable. The prediction
@@ -106,7 +106,7 @@ for i in $(seq 1 "$CYCLES"); do
   # running a FULL cycle on Sonnet. The collision guard is left to CYCLE.md:
   # an operator commit landing between here and the session's own fetch
   # would flip it, and the error would go the wrong way.
-  MODEL=claude-opus-5-5
+  MODEL=claude-opus-5-6
   MODEL_WHY="tick may run FULL"
   if python3 - <<'PY'
 import datetime as dt, json, re, sys
@@ -117,23 +117,22 @@ hold = s.get("next_full_cycle_after")
 if not hold or iso(hold) <= now:
     sys.exit(1)
 # Count the tick type stated right after the cash figure, "cash $952.98
-# (FULL cycle, ...". A LIGHT line can quote "(FULL" further along, and
-# overcounting is the error that runs FULL on Sonnet.
-# A line whose timestamp does not parse is skipped: undercounting FULL
-# cycles errs towards Opus. cycles.log has hand-written lines such as
-# 2026-09-15T04:2xZ.
+# (FULL cycle, ..." or "cash $950.31 | FULL (...". A LIGHT line can quote
+# "(FULL" further along, and overcounting is the error that runs FULL on
+# Sonnet. Hand-written times such as 2026-09-15T04:2xZ count as :20. Both
+# forms were missed 2026-12-12 to 12-21, so LIGHT ticks ran on Opus.
 full = 0
 for line in open("journal/cycles.log"):
-    m = re.match(r"(\S+Z) cycle done: .*?cash \$[\d,.]+ (?:-- )?\(FULL", line)
+    m = re.match(r"(\S+Z) cycle done: .*?cash \$[\d,.]+ (?:-- |\| )?\(?FULL\b", line)
     try:
-        if m and now - iso(m.group(1)) <= dt.timedelta(hours=24):
+        if m and now - iso(m.group(1).replace("x", "0")) <= dt.timedelta(hours=24):
             full += 1
     except ValueError:
         continue
 sys.exit(0 if full >= s["min_full_cycles_per_day"] else 1)
 PY
   then
-    MODEL=claude-sonnet-5-5
+    MODEL=claude-sonnet-5-6
     MODEL_WHY="LIGHT tick: pacing hold with the daily FULL minimum met"
   fi
   echo "model: $MODEL ($MODEL_WHY)" >&2
