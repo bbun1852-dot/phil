@@ -146,6 +146,17 @@ PY
       echo "WARNING: --real requested but Pearl Connect signer not ready — running paper-only cycle" >&2
     fi
   fi
+  # Tell the session what the picker found: on 2026-12-25 a Sonnet tick with the
+  # hold in force started a FULL cycle anyway and lost 15 screening batches.
+  if [ "$MODEL" = claude-sonnet-5-6 ]; then
+    PROMPT="$PROMPT
+
+## Runner note for this tick
+Step 0b is already computed: \`next_full_cycle_after\` is in the future and the
+daily FULL minimum is met, so this tick is LIGHT. Run step 1, step 3's retro if
+step 1 settled anything, and the open-position monitor, then finish at step 7.
+Do not scan, screen, research or bet."
+  fi
 
   # No "Bash(git push:*)": on this machine loop.sh owns the push (see the
   # push block below). The ref plumbing is allowlisted because CYCLE.md
