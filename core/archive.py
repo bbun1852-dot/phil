@@ -86,7 +86,11 @@ def iso(ts):
 
 
 def parse_ts(s):
-    """Gamma's two formats: 2026-10-20T04:00:00Z and 2026-10-20 04:11:08.07+00."""
+    """Gamma's two formats: 2026-10-20T04:00:00Z and 2026-10-20 04:11:08.07+00.
+
+    The fraction is dropped: only whole seconds are kept, and Python 3.10 refuses
+    one that is not 3 or 6 digits, which stopped the archive from 2026-11-11 on."""
+    s = re.sub(r"\.\d+", "", s)
     return int(dt.datetime.fromisoformat(re.sub(r"(Z|\+00)$", "+00:00", s)).timestamp())
 
 

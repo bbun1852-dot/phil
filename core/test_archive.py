@@ -120,6 +120,14 @@ class Hindsight(Offline):
                                     "bucket", "t0", "dt", "p"})
 
 
+class Timestamps(unittest.TestCase):
+    def test_any_fraction_length_parses_to_the_whole_second(self):
+        whole = archive.parse_ts("2026-11-10T19:06:50Z")
+        for text in ("2026-11-10 19:06:50+00", "2026-11-10 19:06:50.5+00", "2026-11-10 19:06:50.07+00",
+                     "2026-11-10 19:06:50.04454+00", "2026-11-10 19:06:50.044540+00"):
+            self.assertEqual(archive.parse_ts(text), whole, text)
+
+
 class Selection(Offline):
     def test_excludes_sports_banned_and_non_binary(self):
         self.api.markets = [
