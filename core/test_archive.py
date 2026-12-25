@@ -12,10 +12,12 @@ Usage: python3 core/test_archive.py
 """
 import argparse
 import contextlib
+import datetime as dt
 import gzip
 import io
 import json
 import pathlib
+import re
 import sys
 import tempfile
 import unittest
@@ -90,6 +92,39 @@ class Offline(unittest.TestCase):
 
     def rows(self):
         return [json.loads(x) for x in gzip.decompress(self.newest().read_bytes()).decode().splitlines()]
+
+
+class Python310Datetime(dt.datetime):
+    """fromisoformat as Python 3.10 has it: a fraction has 3 or 6 digits. CI
+    runs a newer Python, which accepts any length and would hide the bug."""
+    @classmethod
+    def fromisoformat(cls, s):
+        fraction = re.search(r"\.(\d+)", s)
+        if fraction and len(fraction[1]) not in (3, 6):
+            raise ValueError(f"Invalid isoformat string: {s!r}")
+        return super().fromisoformat(s)
+
+
+class Timestamps(Offline):
+    def setUp(self):
+        super().setUp()
+        patcher = mock.patch.object(archive.dt, "datetime", Python310Datetime)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_any_fraction_length_parses_on_python_3_10(self):
+        whole = archive.parse_ts("2026-11-10T19:06:50Z")
+        for fraction in ("", ".0", ".04", ".044", ".0445", ".04454", ".044541", ".0445419"):
+            for zone in ("+00", "Z"):
+                with self.subTest(fraction=fraction, zone=zone):
+                    self.assertEqual(archive.parse_ts(f"2026-11-10 19:06:50{fraction}{zone}"), whole)
+
+    def test_five_digit_close_time_does_not_stop_the_archive(self):
+        self.api.markets = [gamma(closedTime="2026-11-01 04:10:00.04454+00")]
+        summary, err, _ = self.run_main()
+        self.assertNotIn("error", summary)
+        self.assertEqual(err, "")
+        self.assertEqual(self.rows()[0]["p"], [0.40, 0.42])
 
 
 class Hindsight(Offline):
