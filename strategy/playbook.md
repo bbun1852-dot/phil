@@ -6703,6 +6703,31 @@ change.
   trailing-mean too deep Dec 20). That is two events and no verdict. It
   goes only to `knife-edge-mid`, which moved -0.0174 -> -0.0205 across
   the window with ci99.5 still spanning 0.
+  *DEEP-2026-12-25 (allocation, not an estimation rule):* pre-print AAA
+  daily-bin ladders no longer get a research slot. `python3
+  strategy/tools/catloss.py 30` (settled since Nov 25): `commodities` is
+  the worst category against the mid, 54 rows / 42 markets, summed
+  row_delta **+3.46** of the stream's +6.31. Its 49 AAA daily rows carry
+  +3.49 and the 5 WTI/gold/crude-stock rows -0.03. The six worst rows
+  are all a drift-model raw of .16-.51 on a bin the book had at .55-.95
+  and that then won (`d0c14dc5cde6`, `0ec150dbf03b`, `6e783ba35b8d`,
+  `e0adf9898f9f`, `eebe39f5f3eb`, `bd41300c6624`). The full method above
+  (three centres, mixture, rack gap) was followed on Dec 18-25 and the
+  book still led on Dec 19, 20, 24 and 25 (`a178e632186c` .55 vs .72,
+  `af3d05d8eb5d` .60 vs .819, both Yes). Some of those mids are last
+  trades on wide books, so the sum overstates the size, but not the
+  direction: the tight-book rows alone (`0ec150dbf03b`, `6e783ba35b8d`,
+  `eebe39f5f3eb`) are +1.30. The family has been forecast-only since
+  2026-10-20, so these rows buy no bet. Rule: skip a pre-print AAA
+  daily bin or threshold with funnel skip reason `allocation-skip`,
+  unless you hold a dated same-day data point the book could lack (an
+  OPIS or GasBuddy national read, an AAA page already showing the
+  target date). A row recorded under that exception keeps every
+  requirement above, including the `knife-edge-mid` tag. This does not
+  cover AAA weekly or monthly touch rows, or WTI closes. Cost, stated:
+  `knife-edge-mid` loses about one event a day. Lift the skip if that
+  rule reaches PASS (the mid then binds on these rows and the loss
+  goes with it) or if a sourced intraday feed becomes readable.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
