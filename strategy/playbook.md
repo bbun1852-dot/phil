@@ -1309,6 +1309,12 @@ undercounts a still-running partial day as a full one.
 **Tool (cycle 2026-12-26 00Z):** `python3 strategy/tools/xtrack.py <handle> <platform> <start>
 <end> <lo-hi> ...` prints the live count and the unshaded all-window and aligned bootstraps that
 RETRO-20260925-1812 asks for. It moves no probability. First rows: b4f1cfaca06a, c0cb8a35c0db.
+*DEEP-2026-12-26, first settled event (Musk Dec 24-26, resolved 90-114):* the four rows built on
+its all-window share each lost to the mid, summed row_delta +0.107 (`70541be91b89` +0.003,
+`3d6b6c3d9a59` +0.046, `986c4b89f8db` +0.031, `116f45d11c52` +0.027). With under 13h left the
+book was sharper than the 8-week share each time (.905 vs raw .80 on the winning bracket at
+8.8h). One event, so no rule: the tool output is the raw input, and `postcount-mid` stays the
+graded comparison.
 
 **Fat-tail mechanism found on near-end recheck (2026-08-13, RETRO-20260813-1707,
 no forecast filed — both prior open forecast rows on this event, `b7a58fd571c8`
@@ -6731,6 +6737,12 @@ change.
   `knife-edge-mid` loses about one event a day. Lift the skip if that
   rule reaches PASS (the mid then binds on these rows and the loss
   goes with it) or if a sourced intraday feed becomes readable.
+  *DEEP-2026-12-26:* the last pair recorded before the skip settled the
+  same way. Dec 26 printed 3.3508; `da4607cf89ac` (.48 vs .24, lost)
+  +0.173 and `62cd382fc81a` (.39 vs .74, won) +0.305, with no hand
+  shift in either raw. catloss.py 30 now has `commodities` at +3.90 of
+  +7.01. The hourly cycles held the skip on Dec 26 (08Z, 21Z: no
+  pre-print row). The skip stands.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 

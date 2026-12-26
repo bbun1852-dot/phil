@@ -10,6 +10,8 @@ spec: {"team": "MUN", "bottom": 3,
 Match probabilities are inputs (devigged odds or market mids); write their source in
 the forecast note. Each win is split over margins 1/2/3 at .55/.28/.17 (assumed), which
 matters only for ties on points. Teams level on points AND goal difference count half.
+(The half count is exact for a two-way tie and an approximation for three or more level
+teams; a zero-probability result is skipped. Both checked DEEP-2026-12-26.)
 No sampling error: outcomes are enumerated team by team. A fixture between two listed
 teams is handled jointly. Moves no recorded probability by itself.
 Why (cycle 2026-12-26 16Z): the Man United relegation-zone market was priced by a
@@ -61,6 +63,8 @@ def main(path):
             nxt = defaultdict(float)
             for state, p in dist.items():
                 for q, hp, ap, gd in outcomes(ph, pd, pa):
+                    if q <= 0:  # a zero-probability result would divide by zero in the summary
+                        continue
                     s = list(state)
                     if h in pos:
                         s[pos[h]] = (s[pos[h]][0] + hp, s[pos[h]][1] + gd)
