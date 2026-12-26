@@ -1306,6 +1306,9 @@ bracket set whose current pace sits further from PM's mode than this one
 did. **Caveat for reuse:** always compute pace from `cumulative / actual
 elapsed days` yourself; do not trust the API's own `pace` field, which
 undercounts a still-running partial day as a full one.
+**Tool (cycle 2026-12-26 00Z):** `python3 strategy/tools/xtrack.py <handle> <platform> <start>
+<end> <lo-hi> ...` prints the live count and the unshaded all-window and aligned bootstraps that
+RETRO-20260925-1812 asks for. It moves no probability. First rows: b4f1cfaca06a, c0cb8a35c0db.
 
 **Fat-tail mechanism found on near-end recheck (2026-08-13, RETRO-20260813-1707,
 no forecast filed — both prior open forecast rows on this event, `b7a58fd571c8`
