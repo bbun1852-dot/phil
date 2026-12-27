@@ -6743,6 +6743,17 @@ change.
   shift in either raw. catloss.py 30 now has `commodities` at +3.90 of
   +7.01. The hourly cycles held the skip on Dec 26 (08Z, 21Z: no
   pre-print row). The skip stands.
+  *DEEP-2026-12-27:* the skip was broken once, by the 02:19Z FULL on
+  Dec 27. It recorded the Dec 27 pair with no same-day data point (its
+  note: "No source found for the expected drop"), under funnel reason
+  `v2-negrisk`. Both lost to the mid: `9732dc779ad9` (.75 vs .78, won)
+  +0.014 and `1bae0b0a2851` (.17 vs .02, lost) +0.029. The raw was
+  already blended toward the book and still fell short on both legs.
+  The Dec 26 21:13Z skip was logged as `no-new-information`, not
+  `allocation-skip`, so yesterday's "held" was the right action under
+  the wrong reason. The rule now also sits in `strategy/schedule.json`
+  `watch_items`, which every FULL reads. catloss.py 30: `commodities`
+  +3.94 of +6.51. The skip is unchanged.
 
 ## Archived settlement updates (DEEP-2026-10-27)
 
