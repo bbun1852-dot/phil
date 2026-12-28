@@ -9413,3 +9413,9 @@ Houthis target shipping by Dec 31 (7519803) resolved Yes. Rows `fa3c3d0ecf1c` (.
 "found", but the JMIC PDF that would carry it returned 403. In the note, separate "read it, it says no" from
 "could not read it". Only the first is evidence against. When the price is also moving the other way with no
 cause found, the unread source is a likely cause: look for a second route to it before recording a gap.
+
+**Same-day close rungs: source the spread, not only the spot (RETRO-20261228-2235, one event, method note not a rule).**
+TSLA Dec 28 at 16:19Z (`eabae7fa3e68` .62 vs .8105, `b4dfb65d9bae` .14 vs .025) lost +0.1275 on the pair. The
+spot was right. The sd for the rest of the session was judged at 1.9%, while the two rungs implied about 1%.
+Before recording, back out the sd the rungs imply and write it beside yours. If yours is far wider and rests
+on no dated intraday or options source, say that in the note and do not size a disagreement from it.
