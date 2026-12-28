@@ -9406,3 +9406,10 @@ cited source (BEA underlying detail or a named bank's CPI-to-PCE translation). I
 the sd to at least the spread of the published nowcasts (Cleveland, GS, BofA, Oxford) before computing the
 bin. Correction: RETRO-20261223-1615 read the 0.1 row as a win and the YoY 3.7 row as a loss to the market.
 Both are the other way round (fc.py `outcome` is the Yes resolution, not our result).
+
+**A deciding source I could not open is not a "no" (RETRO-20261228-1918, one event, method note not a rule).**
+Houthis target shipping by Dec 31 (7519803) resolved Yes. Rows `fa3c3d0ecf1c` (.47 vs .64, +0.1513) and
+`7a2698a52ae6` (.65 vs .855, +0.1015) stayed under a rising price because no consensus attribution was
+"found", but the JMIC PDF that would carry it returned 403. In the note, separate "read it, it says no" from
+"could not read it". Only the first is evidence against. When the price is also moving the other way with no
+cause found, the unread source is a likely cause: look for a second route to it before recording a gap.
