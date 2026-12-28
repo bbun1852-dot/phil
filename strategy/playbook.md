@@ -9370,6 +9370,11 @@ the count. Method: write score, review count, fresh count and late fresh rate in
 of new reviews needed to cross each rung. Size a rounding tail only from a known rule, and say so when the
 rule is unknown. Record every rung of one film under the same category tag (`film-rt-score`). This event was
 split across `film-rt-score` and `countable-metric`, and the category tag is immutable.
+*Sharpened RETRO-20261228-1721 (one event, Werwulf >=80, `ebc77fed3723`):* do not take the fresh rate of a
+short recent window as the point rate for the drop tail. The .96 entry used ~.83 (about 31 of the last 35
+reviews) and put P(fall under) at ~.02. The page then went from 81% on 151 to 80% on 161, roughly 6-7 fresh of
+10, and the last re-read before the cutoff had one rotten review between it and No. The bet won. Run the tail
+at a lower rate too (the film's overall score) and record the wider figure.
 *Sharpened DEEP-2026-12-21:* three of these rows carried `knife-edge-mid`: >=41 at 19Z (`511865392116`),
 >=41 at 21Z (`4a42e328df13`) and >=40 (`ffda9d464d70`). fc.py row_deltas against the recorded mids:
 -0.319, -0.104 and +0.038. On net the mid lost this ladder by ~.39 Brier. That is most of why
