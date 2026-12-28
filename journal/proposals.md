@@ -4925,3 +4925,9 @@ the stake. That keeps "honest CLOB-ask fills" honest on token-ask books.
 - **Symptom:** step 6b printed the identical `archive: stopped, a later run retries: Invalid isoformat string: '2026-11-10 19:06:50.04454+00:00'` today. The same row has blocked archiving for about 6 weeks, so 5-minute price series that expired in that window were never saved.
 - **Ask (operator, core/archive.py):** unchanged from 2026-11-18: use a tolerant timestamp parse (pad or trim the fraction to 6 digits, or use `datetime.strptime` with `%f` after normalising). I have not worked around it, per step 6b.
   Status: PROPOSED (operator).
+
+## 2026-12-28 00:1xZ FULL (operator runner) - three runs on 2026-12-27 ended within seconds of taking the lease
+- **Symptom:** the 11Z, 12Z and 13Z operator runs took and released the runner lease 9 to 12 seconds apart and committed nothing: 1a2fcf35/7fe361ef (11:10:21 to 11:10:33Z), a0464efd/2966f67d (12:11:09 to 12:11:19Z), 6455ef32/0a132cda (13:10:17 to 13:10:26Z). `next_full_cycle_after` was 10:55Z, so all three were due as FULL. No FULL ran from 09:18Z to 14:22Z (DEEP-2026-12-27, section d).
+- **Likely cause:** unknown from the repository. A normal session cannot finish step 1 that fast (resolve.py alone took over two minutes this tick), so the agent session probably exited before it started.
+- **Ask (operator, runner script):** check the runner's own log for those three starts, and have it record the agent's exit code and run time, or retry once when a session ends in under a minute.
+  Status: PROPOSED (operator).
