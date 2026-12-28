@@ -3162,6 +3162,27 @@ The "higher-brackets" sibling ladder of the same event settled 3 days late
 (RETRO-20261223-0615, 6 rows, net about -0.46): same mixture read, same
 direction, so it is the same event and not a second instance. Box-office
 forecasts n=73, brier_delta +0.0263.
+Tally (DEEP-2026-12-28; the 23:13Z LIGHT tick settled these 13 rows and wrote
+no retro. row_delta copied from fc.py, positive = lost to the mid).
+Werwulf OW landed 20-24M against an 18M Sat-AM figure at TheWrap, Variety and
+Deadline, at least 11% up. Sat rows at centre 18.2, sd 1.0 (the cap above):
+16-20M `1b93c3780946` .92 vs .83, No, +0.1575; 20-24M `94707891dced` .065 vs
+.17, Yes, +0.1853. Pre-Friday `9e10bb79e438` .72 vs .78, -0.0900. Event net
++0.2528 on 3 rows. Jumanji: Open World OW landed 55-60M; the Sat rows used
+centre 56, sd 2.5, which is not the 1.0M cap: 10 rows (`ef8b102eea5d`,
+`cd51667a0bca`, `4ff7d80a0818`, `eb6cb109ff23`, `893cca880023`,
+`672c3793b617`, `8939ce811830`, `c9dfaf12e83f`, `a931b432e36e`,
+`4dec0bf1f0d8`) net -0.3242. Record of the sd <= 1.0M cap when the weekend
+figure was revised: Wildwood (up 9% or more, +0.154) and Werwulf (up 11% or
+more, +0.343 on the two Sat rows) both landed in the next bracket up. For
+Werwulf the cap put that bracket 1.8 sd away; the sd used on the Wildwood row
+is not in its tally. Both are films under 20M, where 1.0M is 5-9% of the
+centre. Two events do not re-tune the cap, and a pull to the book would
+be an estimation rule (the two Werwulf Sat rows carry `shrink-half`, graded
+by score.py). Sourcing note only: on a Sat row, write the sd as a percent of
+the centre beside the $M figure, and say which dated revision precedent
+supports a figure under about 6%. Box-office forecasts n=82, brier_delta
++0.0278.
 Still no-bet.
 
 ### Frozen hand table (all rows, original order)
@@ -9419,3 +9440,8 @@ TSLA Dec 28 at 16:19Z (`eabae7fa3e68` .62 vs .8105, `b4dfb65d9bae` .14 vs .025) 
 spot was right. The sd for the rest of the session was judged at 1.9%, while the two rungs implied about 1%.
 Before recording, back out the sd the rungs imply and write it beside yours. If yours is far wider and rests
 on no dated intraday or options source, say that in the note and do not size a disagreement from it.
+*Sharpened DEEP-2026-12-28:* the same 16:19Z tick recorded the WTI Dec 28 pair the same way (my sd 1.15 for 6h
+against about .7 implied by the rungs): `ec368effb7b6` above 79, .73 vs .8765, +0.0576, and `76a451ab610b`
+above 80, .39 vs .335, -0.0701. Net -0.0125, so the wider sd cost nothing there. Two events, one lost and one
+level: the note stays a recording step (write both sds) and says nothing about which sd is right. All four
+rows carry `knife-edge-mid`, and score.py's line for that rule is the verdict, not this tally.
