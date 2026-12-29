@@ -9250,6 +9250,12 @@ change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py gra
   a named date-D report meeting that bar, in both directions (Dec 2 .86 over, Dec 4 .60 over,
   Dec 8 .45 over, Dec 12 .35 under; all lost, per RETRO-20261213-1615 and this row; n=4). Method note: with no named report, the price is the estimate on either
   side. Not a rule.
+- Counter-instance (RETRO-20261229-1720): Dec 29 (7492171) resolved Yes. Rows recorded a day
+  ahead at .90, .76 and .58, over prices of .60 and .46 and resting on ten straight Yes days,
+  beat the price; the series is now 1/5. During the day the estimate then followed the price
+  to .17 on "no report found" while one outlet returned 403 and the NNA and IDF pages were not
+  opened. Before writing "no report", open NNA or a live blog that covers the theatre, and say
+  which pages were read. Still a method note.
 
 ## PortWatch rows recorded inside the window: the lagged days are the book's (RETRO-20261208-1615)
 
@@ -9317,6 +9323,11 @@ change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py gra
   when dated routing news (a named Red Sea / Hormuz / Panama event with a date) gives the
   book a reason to lag. Otherwise skip it with no forecast row, and name the skip in the
   funnel. Revisit when the slice crosses back to <= 0 or at the next deep retro.
+- Dec 21-27 update (RETRO-20261229-1720): 7 pre-window rows lost +0.4687 net. Three of them
+  (`1995e5f7575f` Suez 310+, `e54d365bfb04` Suez 300+, `bba267e390a6` Panama 205+) took a
+  Christmas-week discount from the 2025 Suez dip, although 2024 had shown none, and all three
+  settled Yes. Method note: a one-year holiday dip is not the dated regime break that the
+  under-half-Laplace check asks for. Leave it out of the centre and write it in the note.
 
 ## RETRO-20261210-2320 note: sibling gap on political timing
 
