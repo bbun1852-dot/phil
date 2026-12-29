@@ -3186,9 +3186,13 @@ supports a figure under about 6%. Box-office forecasts n=82, brier_delta
 Still no-bet.
 Tally (RETRO-20261229-0320, one event): Avengers: Doomsday 2nd weekend finished
 under 120M, and 9 rows on the 120/130/135M rungs net +0.4257 against the mid.
-The largest, `11cdd382d14b` (130M, .87 vs .75, +0.1944), centred on the single
-best comp (The Force Awakens, -40%, giving 165-185M) while its own note listed
-No Way Home at -67.5% (about 119M). Sourcing note only (no probability rule, no
+The largest, `11cdd382d14b` (130M, .87 vs .75, +0.1944), centred on a drop of
+50-55% (165-185M), between its comps, while its own note listed The Force
+Awakens at -39.8% (about 220M), Endgame at -58.7% (about 151M) and No Way Home
+at -67.5% (about 119M): one comp of three was under the 130M rung and the row
+gave that side .13 (wording corrected DEEP-2026-12-29 from the row's note; the
+earlier text said it centred on The Force Awakens alone). Sourcing note only
+(no probability rule, no
 shadow slot): on a second-weekend row, write the weekend each listed comp
 implies, in $M, before choosing a centre, and make the sd cover that spread.
 Box-office forecasts n=85, brier_delta +0.0273. Still no-bet.
@@ -6208,13 +6212,12 @@ read 675. The likely reading is that the market follows V2 and `price-feeds/hist
 series (inferred; no V2 value for NYC was read). The 5/5 match covers dates up to Sep 30 only. Until
 a settled set is matched to a feed again, `parcl_move.py` and `parcl_season.py` output is not a
 benchmark: forecast only, and treat a book far from the feed as a sign the feed is wrong.
-
-**Counter markets: the last publication before the deadline decides (RETRO-20261229-1920, method
-note, not a rule).** Measles 10,000 (`5f0f92a3bf53`, entry .879) was priced on the case rate. CDC
-posted 9,934 as of Dec 28 with the next update on Jan 8, and the rules read the counter at the
-resolution time. For any "counter shows N by date" market, write in the note the publisher's
-remaining update dates before the deadline and the data cutoff each will carry, and forecast that
-last reading. A holiday week can remove an update.
+*DEEP-2026-12-29: provisional.* The evidence is an open bet and an inference, with no settled row
+yet. The hold stays because it only stops bets and the mismatch itself was read (feed 600.76, book
+.93 on $445-458K). The retro that settles `3989eabf623a` and the Dec 31 set compares the resolved
+brackets with this feed and with any V2 value it can read, then either confirms the hold with
+those rows or removes it. Until then it applies to Parcl only and says nothing general about
+books and feeds.
 
 ## DEEP-2026-09-29 rulings
 
@@ -9341,9 +9344,19 @@ change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py gra
   funnel. Revisit when the slice crosses back to <= 0 or at the next deep retro.
 - Dec 21-27 update (RETRO-20261229-1720): 7 pre-window rows lost +0.4687 net. Three of them
   (`1995e5f7575f` Suez 310+, `e54d365bfb04` Suez 300+, `bba267e390a6` Panama 205+) took a
-  Christmas-week discount from the 2025 Suez dip, although 2024 had shown none, and all three
-  settled Yes. Method note: a one-year holiday dip is not the dated regime break that the
-  under-half-Laplace check asks for. Leave it out of the centre and write it in the note.
+  Christmas-week discount from the 2025 Suez dip, and all three settled Yes.
+  *Corrected DEEP-2026-12-29* (the retro wrote "2024 had shown none" while PortWatch returned
+  429; `portwatch.py --weekly` answered on Dec 29, Monday-Sunday sums, Christmas week against
+  the mean of the three weeks before it): Suez 2024 243 vs 257 (-5%), 2025 269 vs 288 (-7%),
+  2026 313 vs 311 (+1%); Panama 2024 223 vs 220 (+2%), 2025 206 vs 228 (-10%), 2026 207 vs
+  195 (+6%). Suez dipped in 2 of 3 years and Panama in 1 of 3, and 2026 is the year neither
+  did. The three losses are one correlated week, so they do not show that a Suez holiday
+  discount is wrong, and "leave it out of the centre" is withdrawn. Method note (moves no
+  probability mechanically): (a) a holiday discount is a counted seasonal. Take it from that
+  chokepoint's own series, write the years with and without it and both centres in the note,
+  and weight by the count (`1995e5f7575f` wrote both centres; `bba267e390a6` cut a Panama
+  tail with a Suez figure). (b) It is still not the dated regime break that the
+  under-half-Laplace check asks for, so it never justifies a tail under half the Laplace rate.
 
 ## RETRO-20261210-2320 note: sibling gap on political timing
 
