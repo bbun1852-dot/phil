@@ -6200,6 +6200,22 @@ DEEP-2026-09-29 family cap of $10 total open stake, as that ruling says. This co
 (n=1 event), not three. A loss on any zero-crossing leg still sends the
 family forecast-only.
 
+**HOLD, no Parcl bets (RETRO-20261229-1920).** The feed above no longer matches the book. On Dec 29
+it read NYC 600.76 ($600,760 at the 1,000 sq ft in the rules) while the Dec 31 market had $445-458K
+at .93 and at least $510K at .005 (bet `3989eabf623a`, entry .24). Parcl published a Price Feed V2
+paper dated Sep 29, 2026; the Dec 31 brackets were seeded around $477K two days later, when this feed
+read 675. The likely reading is that the market follows V2 and `price-feeds/history` serves the old
+series (inferred; no V2 value for NYC was read). The 5/5 match covers dates up to Sep 30 only. Until
+a settled set is matched to a feed again, `parcl_move.py` and `parcl_season.py` output is not a
+benchmark: forecast only, and treat a book far from the feed as a sign the feed is wrong.
+
+**Counter markets: the last publication before the deadline decides (RETRO-20261229-1920, method
+note, not a rule).** Measles 10,000 (`5f0f92a3bf53`, entry .879) was priced on the case rate. CDC
+posted 9,934 as of Dec 28 with the next update on Jan 8, and the rules read the counter at the
+resolution time. For any "counter shows N by date" market, write in the note the publisher's
+remaining update dates before the deadline and the data cutoff each will carry, and forecast that
+last reading. A holiday week can remove an update.
+
 ## DEEP-2026-09-29 rulings
 
 - **AI release-date anchoring rule (abb6dcc): KEPT.** The "7 of 7" count
