@@ -3184,6 +3184,14 @@ the centre beside the $M figure, and say which dated revision precedent
 supports a figure under about 6%. Box-office forecasts n=82, brier_delta
 +0.0278.
 Still no-bet.
+Tally (RETRO-20261229-0320, one event): Avengers: Doomsday 2nd weekend finished
+under 120M, and 9 rows on the 120/130/135M rungs net +0.4257 against the mid.
+The largest, `11cdd382d14b` (130M, .87 vs .75, +0.1944), centred on the single
+best comp (The Force Awakens, -40%, giving 165-185M) while its own note listed
+No Way Home at -67.5% (about 119M). Sourcing note only (no probability rule, no
+shadow slot): on a second-weekend row, write the weekend each listed comp
+implies, in $M, before choosing a centre, and make the sd cover that spread.
+Box-office forecasts n=85, brier_delta +0.0273. Still no-bet.
 
 ### Frozen hand table (all rows, original order)
 
