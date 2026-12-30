@@ -9501,3 +9501,11 @@ view Polymarket's "best AI model" markets name) and `text_style_control` is ON. 
 `https://datasets-server.huggingface.co/filter?dataset=lmarena-ai/leaderboard-dataset&config=text&split=latest&where="category"='overall'&length=8`;
 `split=full` with a `leaderboard_publish_date` condition gives the history, so the lead's step size can be counted.
 Write the publish date in the note: boards came out every 1 to 4 days in December. First settled test: 2431414, Dec 31.
+*DEEP-2026-12-30: provisional.* No row read from this dataset has settled. Two things in the note are unchecked:
+that config `text` is the view the resolver reads, and that `split=latest` is as current as the live page (it
+still showed the Dec 28 board at 20Z Dec 30, which is not proof that the site had no newer one). Bet
+`80d1585236a4` (Yes .88, est .94) was placed on it nine hours after the note was written. Settled record for
+bets in this category: `ai-leaderboard` n=2, 0 wins, brier_delta +0.4194, both lost on the resolver's reading
+(see "Prefer mechanically-resolving markets"). So until 2431414 settles, the dataset supports forecasts and
+no further bet. The settling retro writes whether the resolved company was the dataset's rank 1 and the
+publish date of the board that decided it, then either removes this paragraph or removes the note.
