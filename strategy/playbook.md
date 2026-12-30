@@ -9493,3 +9493,11 @@ against about .7 implied by the rungs): `ec368effb7b6` above 79, .73 vs .8765, +
 above 80, .39 vs .335, -0.0701. Net -0.0125, so the wider sd cost nothing there. Two events, one lost and one
 level: the note stays a recording step (write both sds) and says nothing about which sd is right. All four
 rows carry `knife-edge-mid`, and score.py's line for that rule is the verdict, not this tally.
+
+**Arena (LMArena) text board: read it from Arena's own dataset (2026-12-30 11:2xZ FULL, sourcing note not a rule).**
+arena.ai returns 403 here, and row `2c3adeb6d9bf` (.86) was recorded with the deciding view unread. The same boards
+are published at huggingface.co/datasets/lmarena-ai/leaderboard-dataset. Config `text` is style control OFF (the
+view Polymarket's "best AI model" markets name) and `text_style_control` is ON. Query (WebFetch):
+`https://datasets-server.huggingface.co/filter?dataset=lmarena-ai/leaderboard-dataset&config=text&split=latest&where="category"='overall'&length=8`;
+`split=full` with a `leaderboard_publish_date` condition gives the history, so the lead's step size can be counted.
+Write the publish date in the note: boards came out every 1 to 4 days in December. First settled test: 2431414, Dec 31.
