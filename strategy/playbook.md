@@ -9506,3 +9506,9 @@ Carbon 1541.49). The dataset's latest board after the noon ET check was still De
 is lifted and the usual gates apply. What this did not test: OpenAI led with style control on and off, so the
 result does not show which view the resolver reads, and the live page's own date was not read. When the two
 views name different leaders, treat the view as an open question in the note.
+*Sharpened DEEP-2026-12-31:* in that case (configs `text` and `text_style_control` name different rank-1
+companies) record the forecast and place no bet. The one settled win tested only the case where the views agree.
+The category's other two bets both lost on the resolver's reading (see "Prefer mechanically-resolving markets");
+score.py has `ai-leaderboard` bets at n=3, 1 win, pnl -$9.35, brier_delta +0.2760. This is a betting gate and moves
+no recorded probability. Lift it when a market settles on a day the two views disagreed and the retro names the
+view the resolver used.

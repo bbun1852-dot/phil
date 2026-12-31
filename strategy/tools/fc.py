@@ -24,6 +24,10 @@ def main(ids):
     if len(ids) == 2 and ids[0] == "--settled-since":
         since = ids[1]
     want = set(ids)
+    # DEEP-2026-12-31: per-market sums of row_delta, printed after the rows.
+    # Deep retros of Dec 28-30 added this column by hand, and RETRO-20261230-1915
+    # quoted a mean where the column sums were meant. Descriptive only.
+    sums = {}
     with open(PATH) as f:
         for line in f:
             try:
@@ -43,7 +47,12 @@ def main(ids):
                 if r.get("status") in ("won", "lost") and isinstance(est, (int, float)) \
                         and isinstance(mid, (int, float)):
                     y = 1.0 if r.get("status") == "won" else 0.0
-                    delta = "row_delta %+.4f" % ((est - y) ** 2 - (mid - y) ** 2)
+                    d = (est - y) ** 2 - (mid - y) ** 2
+                    delta = "row_delta %+.4f" % d
+                    s = sums.setdefault(str(r.get("market_id")),
+                                        [0, 0.0, (r.get("question") or "")[:60]])
+                    s[0] += 1
+                    s[1] += d
                 print(r.get("status"), "pbook" if r.get("best_ask_at_record", 0) and
                       (r.get("best_ask_at_record") - (r.get("best_bid_at_record") or 0)) > 0.5
                       else "", "raw", r.get("raw_prob"), "rule", r.get("rule"), delta)
@@ -55,6 +64,12 @@ def main(ids):
                   r.get("status", "open"))
             print("   ", (r.get("question") or "")[:90])
             print("   ", (r.get("note") or "")[:400])
+    if sums:
+        print("== row_delta summed per market (positive = lost to the mid) ==")
+        for m, s in sorted(sums.items(), key=lambda kv: kv[1][1]):
+            print("%+.4f rows=%d %s %s" % (s[1], s[0], m, s[2]))
+        print("TOTAL %+.4f rows=%d markets=%d" % (
+            sum(s[1] for s in sums.values()), sum(s[0] for s in sums.values()), len(sums)))
 
 
 if __name__ == "__main__":
