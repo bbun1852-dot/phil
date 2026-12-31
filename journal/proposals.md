@@ -4931,3 +4931,9 @@ the stake. That keeps "honest CLOB-ask fills" honest on token-ask books.
 - **Likely cause:** unknown from the repository. A normal session cannot finish step 1 that fast (resolve.py alone took over two minutes this tick), so the agent session probably exited before it started.
 - **Ask (operator, runner script):** check the runner's own log for those three starts, and have it record the agent's exit code and run time, or retry once when a session ends in under a minute.
   Status: PROPOSED (operator).
+
+## 2026-12-31 18:1xZ LIGHT (operator runner) - step 1 now runs longer than the default 2-minute command timeout
+- **Symptom:** `python3 core/resolve.py` passed 120s on this tick and finished in the background (12 forecasts settled, 585 still open). The 12:14Z and 17:23Z cycle log lines also say it ran past 2 minutes. CYCLE.md step 1 names no timeout.
+- **Likely cause (not measured):** the run time grows with the number of open forecast rows if each market is fetched in turn.
+- **Ask (operator):** give step 1 a 10-minute timeout in CYCLE.md, as steps 3 and 6b have, or have `core/resolve.py` fetch each market once and in batches.
+  Status: PROPOSED (operator).
