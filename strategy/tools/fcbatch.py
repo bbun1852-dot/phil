@@ -23,6 +23,11 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 def main(path):
     with open(path) as fh:
         rows = json.load(fh)
+    # Cycle 2027-01-01 00Z: 16 rows were stored with a blank strategy_rev because
+    # the file did not name one. Default it to HEAD; a row's own value wins.
+    rev = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
+                         capture_output=True, text=True, timeout=30).stdout.strip()
+    rows = [{"strategy-rev": rev or None, **row} for row in rows]
     for i, row in enumerate(rows):
         cmd = [sys.executable, "core/forecast.py", "record"]
         for key, val in row.items():
