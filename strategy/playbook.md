@@ -6208,6 +6208,15 @@ family forecast-only.
 lost, so the pre-registered kill switch fired. The Dec 31 set also did not match the keyless feed
 (feed 601,460 NYC vs settled $445-458K; Chicago 327,300 vs $313-318K; SF 1,109,182 vs under $1,062K;
 LA and US agree). The hold below is now permanent until a later set is matched to a feed in advance.
+*Sharpened DEEP-2027-01-01.* "Matched" needs a definition, because the match that licensed the bet was
+one metro (NYC, 5/5 dates to Sep 30) and it did not carry to the next set. A match is one whole settled
+set in which the feed value on the settlement date sits inside the settled bracket for every metro read,
+at least five metros, none of them counted on an open-ended bracket alone. The Dec 31 set fails that
+test: three of the five metros read disagree, and the two that agree (LA, and the US by $120) do so on
+open-ended "less than" brackets; Dallas, Denver, DC and Austin were not read. Until a set passes, no
+Parcl probability is taken from `parcl_move.py`, `parcl_season.py` or `parcl_at.py`: the Dec 31 set was
+91 rows, +7.92 against seeded books (fc_sum.py, RETRO-20270101-0145), one shared-source event. This gates the
+source of a forecast and of a bet; it moves no recorded probability and takes no rule slot.
 
 **HOLD, no Parcl bets (RETRO-20261229-1920).** The feed above no longer matches the book. On Dec 29
 it read NYC 600.76 ($600,760 at the 1,000 sq ft in the rules) while the Dec 31 market had $445-458K

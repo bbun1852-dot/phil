@@ -1,5 +1,5 @@
 """Count sibling groups (2+ markets on one event) in a saved core/scan.py output.
-Usage: python3 work/sibcount.py <scan.json>"""
+Usage: python3 strategy/tools/sibcount.py <scan.json>"""
 import collections
 import json
 import sys
