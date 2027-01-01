@@ -9529,3 +9529,12 @@ The category's other two bets both lost on the resolver's reading (see "Prefer m
 score.py has `ai-leaderboard` bets at n=3, 1 win, pnl -$9.35, brier_delta +0.2760. This is a betting gate and moves
 no recorded probability. Lift it when a market settles on a day the two views disagreed and the retro names the
 view the resolver used.
+
+**Read the text before betting on what a law contains (RETRO-20270101-0915, one event, method note not a rule).**
+Chip-security law in 2026 (1426259, bet `a70522c383d8`, Yes @ .75, lost $5) asked for a law that "would require
+location-verification security mechanisms". The bet was placed at 12:17Z on Dec 25 with P(text counts) .94; the
+enrolled text was first read at 17:17Z and names location checks only as one option. The entry edge was .05, so any
+clause figure under about .88 removed it. When a market needs both an event (signed by a date) and a property of the
+document, write the two probabilities separately, quote the clause beside the document's own words, and place no
+bet until the document has been read. If the property is arguable, check the comments on the market page for the
+dispute. The market resolved No on timing (Trump reversed on signing), so the clause reading itself was never tested.
