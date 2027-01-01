@@ -6224,6 +6224,13 @@ brackets with this feed and with any V2 value it can read, then either confirms 
 those rows or removes it. Until then it applies to Parcl only and says nothing general about
 books and feeds.
 
+**Counter markets: the last publication before the deadline decides (RETRO-20270101-0713, method
+note, not a rule).** Measles 10,000 (`5f0f92a3bf53`, Yes @ .879, est .92) lost $5: CDC posted 9,934
+as of Dec 28, the next update was Jan 8, and the market settled No before it. For any "counter shows
+N by date" market, write in the note the publisher's remaining update dates before the deadline and
+the data cutoff each will carry, and forecast that last reading, including how short of the recent
+step it can fall (a holiday, fewer days of data).
+
 ## DEEP-2026-09-29 rulings
 
 - **AI release-date anchoring rule (abb6dcc): KEPT.** The "7 of 7" count
