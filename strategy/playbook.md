@@ -6204,6 +6204,11 @@ DEEP-2026-09-29 family cap of $10 total open stake, as that ruling says. This co
 (n=1 event), not three. A loss on any zero-crossing leg still sends the
 family forecast-only.
 
+**CONFIRMED, Parcl is forecast-only (RETRO-20270101-0145).** The zero-crossing bet `3989eabf623a`
+lost, so the pre-registered kill switch fired. The Dec 31 set also did not match the keyless feed
+(feed 601,460 NYC vs settled $445-458K; Chicago 327,300 vs $313-318K; SF 1,109,182 vs under $1,062K;
+LA and US agree). The hold below is now permanent until a later set is matched to a feed in advance.
+
 **HOLD, no Parcl bets (RETRO-20261229-1920).** The feed above no longer matches the book. On Dec 29
 it read NYC 600.76 ($600,760 at the 1,000 sq ft in the rules) while the Dec 31 market had $445-458K
 at .93 and at least $510K at .005 (bet `3989eabf623a`, entry .24). Parcl published a Price Feed V2
