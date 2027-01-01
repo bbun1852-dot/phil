@@ -9487,6 +9487,11 @@ Houthis target shipping by Dec 31 (7519803) resolved Yes. Rows `fa3c3d0ecf1c` (.
 "found", but the JMIC PDF that would carry it returned 403. In the note, separate "read it, it says no" from
 "could not read it". Only the first is evidence against. When the price is also moving the other way with no
 cause found, the unread source is a likely cause: look for a second route to it before recording a gap.
+*Second event (RETRO-20270101-0315):* US anti-cartel operation by Dec 31 (7929861) resolved Yes. Rows `3329f37c6969`,
+`0284135267ee` and `b00fd8394ff0` (.12, .20, .36 against .23, .385, .63; +0.7160 together) stayed under a rising price on
+"no ground operation found". The searches looked for troops, while the clause also covered any US official in a raid,
+and a DEA-announced arrest in Honduras was missed. Before writing "not found", list each kind of event the
+clause accepts and search for each one; name in the note any kind that was not searched. Still a method note.
 
 **Same-day close rungs: source the spread, not only the spot (RETRO-20261228-2235, one event, method note not a rule).**
 TSLA Dec 28 at 16:19Z (`eabae7fa3e68` .62 vs .8105, `b4dfb65d9bae` .14 vs .025) lost +0.1275 on the pair. The
