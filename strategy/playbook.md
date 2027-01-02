@@ -9264,6 +9264,11 @@ change, not a hand-graded rule; `say-the-word` / `trump-mention` in score.py gra
   the last 3 strikes) in the note. Do not go past the mid toward "quiet holds" without a
   policy-level signal (a signed truce, a stated halt, or a mediator-announced framework).
   One event, so this is a note; the news category slice in score.py grades it.
+- Second event (RETRO-20270102-0213): the US and Israel x Iran rungs ended by the Jan 1 strikes lost
+  +1.2002 to the mid over 40 rows on 9 markets. Nearly all the pre-strike rows sat above a falling
+  price, with notes saying the last three strike dates were "not established" and no strike was found.
+  If the dates cannot be filled in, write "no counted base" and do not present a judged daily hazard
+  as a reason to sit above the price. Still a method note.
 
 ## Date-specific strike markets read after the date closed (RETRO-20261208-1215)
 
