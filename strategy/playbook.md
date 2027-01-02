@@ -9552,3 +9552,12 @@ clause figure under about .88 removed it. When a market needs both an event (sig
 document, write the two probabilities separately, quote the clause beside the document's own words, and place no
 bet until the document has been read. If the property is arguable, check the comments on the market page for the
 dispute. The market resolved No on timing (Trump reversed on signing), so the clause reading itself was never tested.
+
+**Presser word markets: ask first whether questions will be taken (RETRO-20270102-1815, one event, method note not a rule).**
+Trump Iran strikes presser, Jan 2 (8189823-8189837). The base set was seven pressers, and the count put Biden at .85
+(`1665904dd03f`, 8 of 8) and JD or Vance at .64 (`76ded13abddb`, 5 of 7) over mids of .665 and .44. Both resolved No,
++0.4963 together; the 16Z cycle recorded that no press questions were taken. The 15-row ladder lost +0.831 to the mid.
+Before counting, write in the note whether the event is billed with questions, and split the base set into prepared
+remarks and Q&A where the transcript allows it. If the format is unknown, say so and give no-questions its own
+probability. When the book sits far under a clean count with no cause found, the format is the first thing to check.
+That questions draw out these words is a plausible reading, not a tested one: no transcript was read.
